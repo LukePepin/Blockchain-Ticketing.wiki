@@ -1,5 +1,3 @@
-Matt Foley Team 45 - Blockchain Ticketing
-
 Introduction
 Software development methodologies are the ways programmers design and implement computer programs in a clear concise and effective manner. Following methodologies has become the industry standard for software engineering projects it lays out the complicated task that is software development in a structured sequence of events that guide developers through project development. There are many types of software development methodologies, all with their own individual strengths and weaknesses. One of the earliest methiodides is the waterfall method which looks as project development as a linear sequence of events where the previous event must be completed before the next can begin. In this paper I will explore the philosophy of waterfall style of development, its strengths, weaknesses, industry use cases, and its potential application for our team’s design project.
 
