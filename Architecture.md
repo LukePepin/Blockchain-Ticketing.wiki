@@ -1,0 +1,1 @@
+TODO: Detailed explanation of the system architecture Diagrams and flowcharts
