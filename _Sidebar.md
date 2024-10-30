@@ -25,9 +25,9 @@
 
 [Commercialization](https://github.com/lpep64/Blockchain-Ticketing/wiki/Commercialization)
 
-[Ethical and Legal](https://github.com/lpep64/Blockchain-Ticketing/wiki/Ethical_and_Legal)
+[Ethical and Legal](https://github.com/lpep64/Blockchain-Ticketing/wiki/Ethical-and-Legal)
 
-[Privacy and Confidentiality](https://github.com/lpep64/Blockchain-Ticketing/wiki/Privacy_and_Confidentiality)
+[Privacy and Confidentiality](https://github.com/lpep64/Blockchain-Ticketing/wiki/Privacy-and-Confidentiality)
 
 [Authenication](https://github.com/lpep64/Blockchain-Ticketing/wiki/Authenication)
 
