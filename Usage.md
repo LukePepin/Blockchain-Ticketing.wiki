@@ -1,1 +1,0 @@
-TODO: How to use the application, Examples and screenshots
