@@ -1,1 +1,0 @@
-Endpoints, Request and response formats, Authentication details
