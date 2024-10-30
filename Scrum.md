@@ -63,7 +63,7 @@ Moreover, Scrum’s emphasis on collaboration will be crucial for our team, as w
 
 In summary, Scrum’s flexibility, adaptability, and iterative structure make it exceptionally well-suited for our blockchain ticketing project. Its emphasis on continuous improvement and team involvement ensures that the team can handle uncertainty while delivering a strong, secure, and user-friendly system within the timeframe of the semester.
 
-### Citations
+## Citations
 
 Kniberg, H. (2014). Spotify Engineering Culture (Part 1). Spotify Labs. Retrieved from https://labs.spotify.com
 
