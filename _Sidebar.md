@@ -29,7 +29,7 @@
 
 [Privacy and Confidentiality](https://github.com/lpep64/Blockchain-Ticketing/wiki/Privacy-and-Confidentiality)
 
-[Authenication](https://github.com/lpep64/Blockchain-Ticketing/wiki/Authenication)
+[Authentication](https://github.com/lpep64/Blockchain-Ticketing/wiki/Authentication)
 
 # Other
 [License](https://github.com/lpep64/Blockchain-Ticketing/wiki/License)
