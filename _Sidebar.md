@@ -1,13 +1,13 @@
 # Overview
-Home
+[Home](https://github.com/lpep64/Blockchain-Ticketing/wiki/Home)
 
 [Introduction](https://github.com/lpep64/Blockchain-Ticketing/wiki/Introduction)
 
-Features
+[Features](https://github.com/lpep64/Blockchain-Ticketing/wiki/Features)
 
-Architecture
+[Architecture](https://github.com/lpep64/Blockchain-Ticketing/wiki/Architecture)
 
-Deployment
+[Deployment](https://github.com/lpep64/Blockchain-Ticketing/wiki/Depolyment)
 
 # Development Methodologies
 [Agile](https://github.com/lpep64/Blockchain-Ticketing/wiki/Agile)
@@ -21,17 +21,17 @@ Deployment
 [Waterfall](https://github.com/lpep64/Blockchain-Ticketing/wiki/Waterfall)
 
 # Realistic Issues for Development
-Funding
+[Funding](https://github.com/lpep64/Blockchain-Ticketing/wiki/Funding)
 
-Commercialization
+[Commercialization](https://github.com/lpep64/Blockchain-Ticketing/wiki/Commercialization)
 
-Ethical and Legal
+[Ethical and Legal](https://github.com/lpep64/Blockchain-Ticketing/wiki/Ethical_and_Legal)
 
-Privacy and Confidentiality
+[Privacy and Confidentiality](https://github.com/lpep64/Blockchain-Ticketing/wiki/Privacy_and_Confidentiality)
 
-Authentication 
+[Authenication](https://github.com/lpep64/Blockchain-Ticketing/wiki/Authenication)
 
 # Other
-License
+[License](https://github.com/lpep64/Blockchain-Ticketing/wiki/License)
 
-Contact
+[Contact](https://github.com/lpep64/Blockchain-Ticketing/wiki/Contact)
