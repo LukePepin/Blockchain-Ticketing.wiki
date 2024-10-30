@@ -1,4 +1,3 @@
-The Waterfall Methodology in Software Development
 Matt Foley Team 45 - Blockchain Ticketing
 
 Introduction
