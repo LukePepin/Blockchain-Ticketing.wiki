@@ -5,7 +5,9 @@ Home
 
 Features
 
+Architecture
 
+Deployment
 
 # Software Development Methodologies
 Agile
