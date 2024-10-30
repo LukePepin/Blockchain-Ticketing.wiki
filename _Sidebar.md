@@ -9,7 +9,7 @@ Architecture
 
 Deployment
 
-# Software Development Methodologies
+# Development Methodologies
 Agile
 
 Scrum
