@@ -16,10 +16,6 @@
 
 [Kanban](https://github.com/lpep64/Blockchain-Ticketing/wiki/Kanban)
 
-[Spiral](https://github.com/lpep64/Blockchain-Ticketing/wiki/Spiral)
-
-[Waterfall](https://github.com/lpep64/Blockchain-Ticketing/wiki/Waterfall)
-
 # Realistic Issues for Development
 [Funding](https://github.com/lpep64/Blockchain-Ticketing/wiki/Funding)
 
