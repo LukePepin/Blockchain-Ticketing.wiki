@@ -7,7 +7,7 @@
 
 [Architecture](https://github.com/lpep64/Blockchain-Ticketing/wiki/Architecture)
 
-[Deployment](https://github.com/lpep64/Blockchain-Ticketing/wiki/Depolyment)
+[Deployment](https://github.com/lpep64/Blockchain-Ticketing/wiki/Deployment)
 
 # Development Methodologies
 [Agile](https://github.com/lpep64/Blockchain-Ticketing/wiki/Agile)
