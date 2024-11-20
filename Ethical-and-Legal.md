@@ -1,7 +1,3 @@
-# Paper 2: Assessing Realistic Issues for Product Development: Ethical and Legal
-
-#### _Luke Pepin - Senior Design Project Team 45_
-
 ## Abstract
 
 ***This paper explores the legal and ethical complications of the implementation of a blockchain ticketing system at the University of Connecticut to address the issue of unauthorized ticket resale. Due to the high demand for tickets following UConn's recent athletic successes, many students resell their free tickets for profit, creating a pseudo paywall that excludes die-hard fans. The proposed blockchain solution aims to eliminate unauthorized transfers by linking tickets to students' identities, verified through their student IDs at events. This system ensures transparency and security, preventing ticket duplication and unauthorized resale. Questions about ticket ownership and transfer rights are raised during the implementation of this system. The debate centers on whether the vendor retains control over ticket transfers or if the ticket holder has full ownership. Additionally, preventing ticket transfers can exclude financially constrained students, potentially harming the inclusive atmosphere of college sports. The paper discusses the need for a balanced approach that considers both the benefits of blockchain technology and the flexibility required to accommodate students' dynamic schedules, ensuring fairness and accessibility in the ticketing process.***
