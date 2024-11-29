@@ -9,6 +9,8 @@
 
 [Deployment](https://github.com/lpep64/Blockchain-Ticketing/wiki/Deployment)
 
+[Documentation Ownership] (https://github.com/lpep64/Blockchain-Ticketing/wiki/Documentation-Ownership)
+
 # Development Methodologies
 [Agile](https://github.com/lpep64/Blockchain-Ticketing/wiki/Agile)
 
