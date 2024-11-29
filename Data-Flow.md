@@ -81,7 +81,6 @@ flowchart TB
 
 This system's goal is to prevent black market ticket sales, ensure equitable access to event tickets, and maintain the privacy of student and event information. It integrates blockchain storage, an off-chain database, and a robust processing layer to achieve these goals while offering a seamless user experience through a well-defined User Interface (UI).
 
----
 
 ## **Overview of the System**
 
@@ -94,7 +93,6 @@ The data flow within this system is designed around four key components:
 
 The collaboration of these components ensures a balance of security, scalability, and efficiency.
 
----
 
 ## **Data Flow Description**
 
@@ -119,7 +117,6 @@ The first interaction occurs when a student accesses the system to log in. The f
 
 **Purpose:** This flow ensures only verified users with active UConn status can interact with the ticketing system, preventing unauthorized access.
 
----
 
 ### **2. Ticket Request and Allocation**
 
@@ -145,7 +142,6 @@ Once logged in, the student can request tickets for a desired event. The steps a
 
 **Purpose:** This data flow ensures that ticket allocation is transparent, secure, and fair. The integration of blockchain prevents ticket duplication and unauthorized modifications.
 
----
 
 ### **3. Event Creation and Management**
 
@@ -162,7 +158,6 @@ The administrator plays a crucial role in setting up events. This process involv
 
 **Purpose:** The administrator’s ability to manage events ensures that the system remains dynamic, accommodating new events as needed.
 
----
 
 ### **4. Ticket Validation at Events**
 
@@ -180,7 +175,6 @@ On the day of the event, students present their tickets for validation. The proc
 
 **Purpose:** This validation process prevents fraudulent or unauthorized ticket use, ensuring that only eligible students gain access.
 
----
 
 ### **Data Flow for Secure Transactions**
 
@@ -198,7 +192,6 @@ The system's data flow incorporates security measures at every stage. Key securi
 4. **Session Management:**  
    - Active user sessions are monitored and managed to prevent unauthorized access.
 
----
 
 ## **Why This Data Flow Design Was Chosen**
 
@@ -221,7 +214,6 @@ The chosen design reflects a careful balance between security, efficiency, and u
 5. **Efficiency:**  
    - Separating critical and non-critical data between blockchain and off-chain storage optimizes system performance.
 
----
 
 ## **Strengths of the Data Flow**
 
@@ -238,7 +230,6 @@ The chosen design reflects a careful balance between security, efficiency, and u
 4. **Fraud Prevention:**  
    - The verification process prevents ticket duplication and ensures authenticity at event gates.
 
----
 
 ## **Conclusion**
 
