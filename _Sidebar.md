@@ -5,14 +5,15 @@
 
 [Features](https://github.com/lpep64/Blockchain-Ticketing/wiki/Features)
 
-[Architecture](https://github.com/lpep64/Blockchain-Ticketing/wiki/Architecture)
+Architecture
+  - [Technology Decision Matrices](https://github.com/lpep64/Blockchain-Ticketing/wiki/Technology-Decision-Matrices)
+  - [Backend](https://github.com/lpep64/Blockchain-Ticketing/wiki/Backend)
 
-[Data Flow](
-  - [Technology Decision Matrices](https://github.com/Blockchain-Ticketing/wiki/Data-Flow)
+[Data Flow](https://github.com/lpep64/Blockchain-Ticketing/wiki/Data-Flow)
 
 [Deployment](https://github.com/lpep64/Blockchain-Ticketing/wiki/Deployment)
 
-[Documentation Ownership](https://github.com/Blockchain-Ticketing/wiki/Documentation-Ownership)
+[Documentation Ownership](https://github.com/lpep64/Blockchain-Ticketing/wiki/Documentation-Ownership)
 
 # Development Methodologies
 [Agile](https://github.com/lpep64/Blockchain-Ticketing/wiki/Agile)
