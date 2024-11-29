@@ -1,8 +1,8 @@
 - Matt Foley
 - Mohamad Hamadi
-- Makenzie Jones
+- Makenzie Jones - words
   - Architecture (Weighted Frontend Technology Decision Matrix) - 405 words
   - Data Flow - 1333 words
-  - Database Modules/Classes/Functions - 
+  - Database (Modules/Classes/Functions) - 
 - Luke Pepin
 - Tyler Wang
