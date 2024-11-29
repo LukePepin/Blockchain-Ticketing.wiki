@@ -1,5 +1,3 @@
-# Backend Architecture for Blockchain-Based Ticketing System
-
 ## **Overview of the Backend Components**
 
 The backend architecture is designed to support the blockchain ticketing system through a modular, secure, and efficient structure. It consists of four primary components:
