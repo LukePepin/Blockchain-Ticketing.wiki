@@ -7,6 +7,8 @@
 
 [Architecture](https://github.com/lpep64/Blockchain-Ticketing/wiki/Architecture)
 
+[Data Flow](https://github.com/lpep64/Blockchain-Ticketing/wiki/Data-Flow)
+
 [Deployment](https://github.com/lpep64/Blockchain-Ticketing/wiki/Deployment)
 
 [Documentation Ownership](https://github.com/lpep64/Blockchain-Ticketing/wiki/Documentation-Ownership)
