@@ -1,7 +1,7 @@
 - Matt Foley
 - Mohamad Hamadi
 - Makenzie Jones
-  - Technical Stack Decisions
+  - Architecture/Weighted Frontend Technology Decision Matrix
   - Data Flow
   - Database Modules/Classes/Functions
 - Luke Pepin
