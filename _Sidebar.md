@@ -7,7 +7,8 @@
 
 [Architecture](https://github.com/lpep64/Blockchain-Ticketing/wiki/Architecture)
 
-[Data Flow](https://github.com/lpep64/Blockchain-Ticketing/wiki/Data-Flow)
+[Data Flow]
+  - [Technology Decision Matrices](https://github.com/lpep64/Blockchain-Ticketing/wiki/Data-Flow)
 
 [Deployment](https://github.com/lpep64/Blockchain-Ticketing/wiki/Deployment)
 
