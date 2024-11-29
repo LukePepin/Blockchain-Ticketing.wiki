@@ -161,7 +161,7 @@ Serves as the primary application entry point and system orchestrator:
 
 ## **Conclusion**
 
-The backend architecture represents a sophisticated, secure, and scalable solution for managing the blockchain-based ticketing system. By leveraging modular design principles, robust security mechanisms, and comprehensive data management strategies, the system ensures reliable and transparent ticket allocation and verification.
+The backend architecture represents a secure and scalable solution for managing the blockchain-based ticketing system. By leveraging modular design principles, robust security mechanisms, and comprehensive data management strategies, the system ensures reliable and transparent ticket allocation and verification.
 
 **Key Architectural Strengths:**
 - Modular and extensible component structure
