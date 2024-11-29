@@ -1,7 +1,7 @@
 - Matt Foley
 - Mohamad Hamadi
-- Makenzie Jones - 2397 words
-  - Architecture (Weighted Frontend Technology Decision Matrix) - 405 words
+- Makenzie Jones - 2397 total words
+  - Technology Decision Matrices (Weighted Frontend Technology Decision Matrix) - 405 words
   - Data Flow - 1333 words
   - Backend (Controllers, Models, Routes, Configuration and Utility Files) - 659 words
 - Luke Pepin
