@@ -1,0 +1,8 @@
+- Matt Foley
+- Mohamad Hamadi
+- Makenzie Jones
+  - Technical Stack Decisions
+  - Data Flow
+  - Database Modules/Classes/Functions
+- Luke Pepin
+- Tyler Wang
