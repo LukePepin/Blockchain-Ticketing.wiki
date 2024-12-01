@@ -39,3 +39,20 @@ gcloud compute firewall-rules create $FIREWALL_NAME \
     --project=$PROJECT_ID
 
 ```
+The rule is created to allow Ethereum related traffic on the blockchain nodes through allowing tcp traffic on ports 8545 and 30303 which are typically the ports Ethereum networks use to communicate with each other.
+
+The second rule is created by the following code and is created to allow the use of SSH traffic to the blockchain nodes.
+
+```bash
+gcloud compute firewall-rules create allow-ssh-blockchain \
+    --network=blockchain-private-network \
+    --allow=tcp:22 \
+    --source-ranges=0.0.0.0/0 \
+    --target-tags=ethereum-node,validator-node \
+    --description="Allow SSH access to nodes in blockchain-private-network"
+```
+This is needed because we need to SSH into the VMs hosting each node to configure the network. Right now you might notice that the SSH is allowed from any IP address which is a security vulnerability but the alternative to this method is rather complex and requires a lot of coordination from our development team and Google Cloud still offers enough security for to make this not a huge concern for the moment while we are just trying to get a MVP up and running.
+
+## Node Setup ## 
+
+
