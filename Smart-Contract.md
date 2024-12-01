@@ -1,4 +1,4 @@
-# How to Test Smart CA:
+## How to Test Smart CA:
 
 ## Overview
 
