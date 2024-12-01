@@ -1,5 +1,7 @@
 # How to test smart contract deployment: 
 
+'''bash
+
 ## On mac, need venv
 source venv/bin/activate
 
@@ -21,7 +23,7 @@ brownie compile
 
 brownie run scripts/test_ticketing_system.py --network development
 
-
+'''bash
 
 
 
