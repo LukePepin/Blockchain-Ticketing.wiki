@@ -19,13 +19,23 @@ The authentication feature requires the following packages:
 + Axios, a Library. Another HTTP type package, but it is used to send requests to external API's such as UCONN's login portal.
 + Cookie-Parser, a Middleware Library. It parses cookies, cookies can remember information passed along and therefore it will manage the session of the user.
 
-In NodeJS Packages are a collection of files created to better help developers that includes a package.json file and all of its subfolders that come along with the installation. Node Package Managers will do much of the heavy lifting to help packages interact with each other so the developer can worry about the coding. Packages are essentially code that will perform a task that has already been programmed by a different developer, so we can use the existing works that others have done with their permission.
+In NodeJS Packages are a collection of files created to better help developers. It includes a package.json file and all of its subfolders that come along with the installation. Node Package Managers will do much of the heavy lifting to help packages interact with each other so the developer can worry about the coding. Packages are essentially code that will perform a task that has already been programmed by a different developer, so we can use the existing works that others have done with their permission.
 
-A Framework is a collection of libraries, tools, and pre-built components that developers use to build web applications on top of the Node.js runtime environment. 
+Specifically, the package.json file has key scripts, names, versions, and the different dependencies the project runs on. A dependency is the situation in which a piece of code will 'depend' on another piece of work to be able to function.
 
-Libraries are...
+In all, Nodejs is a great way to compile all different aspects that are needed in the project. NPM is key for handling much of the integration of packages and dependencies which the project relies upon to operate. This can only be done because of the code developed and put online for us to use. The initial developers could have made it private but they allow us to use it.
 
-Cookie-parser is just a library that... 
+A Framework is a collection of libraries, tools, and pre-built components that developers can use to build applications.
+
+Libraries are code that are already compiled by other developers that are free to use for others. They are typically functions and methods which do a specific task. 
+
+Cookie-parser is just a library that parses incoming cookies from an HTTP request. It can make it so we can use server-sided code to display it to the user and store it elsewhere. 
+
+This combined will allow for the authentication service to work:
+Express will initialize the application and serve the static files inside the vue-app directory. It can also handle the routes to the different parts of the applciation such as /login and /login/callback. The callback is where the ticket of the validation goes.
+Axios handles the HTTP request sent to the CAS endpoint API. This is crucial as without it there wouldn't be a request that the CAS server can do anything to. 
+Then Cookie-Parser will parse the cookie in the HTTP request. It essentially sets up the NETID inside of a cookie that is located with the users session. This can also handle the act of re-logging because it will just need to check if the correct cookie is present.
+Finally to logout, the cookie is cleared with the manager.
 
 
 
