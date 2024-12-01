@@ -61,7 +61,43 @@ The code used to create the nodes is found in `backend/blockchain/Node-setup.sh`
 
 After the nodes are created all the required software is installed and updated on the VMs which takes around 3-5 minutes for each node but it’s all straightforward and done by SSHing into the VMs and installing through the terminal. 
 
-From here we setup the network with GETH which is a command line tool that allows users to run an Ethereum node, interact with the blockchain, and deploy smart contracts. This process again is straightforward. First a validator Ethereum address is created, this will be the address that validates all the transactions and the address that the smart contract is deployed to. The reason this is so important is that Ethereum needs to be given to this account when the node is created. This isn’t “real” Ethereum as it holds no value since we aren’t on the Ethereum main-net but we use it to pay the gas fees on our network. Earlier we said that switching to a private network eliminates gas fees, which isn’t entirely true, they do still exist, however we can pay them with this non-real Ethereum we allocate to ourselves in the network creation making the gas fees cost us nothing. After the network is configured using the *genesis.json* file on each VM, the nodes can be initialized using the command:
+From here we setup the network with GETH which is a command line tool that allows users to run an Ethereum node, interact with the blockchain, and deploy smart contracts. This process again is straightforward. First a validator Ethereum address is created, this will be the address that validates all the transactions and the address that the smart contract is deployed to. The reason this is so important is that Ethereum needs to be given to this account when the node is created. This isn’t “real” Ethereum as it holds no value since we aren’t on the Ethereum main-net but we use it to pay the gas fees on our network. Earlier we said that switching to a private network eliminates gas fees, which isn’t entirely true, they do still exist, however we can pay them with this non-real Ethereum we allocate to ourselves in the network creation making the gas fees cost us nothing. The networks specific configuration is given in the form of a genesis.json file, which is hardcoded into this script. That file is as follows:
+
+```json
+{
+    "config": {
+      "chainId": 10600,
+      "homesteadBlock": 0,
+      "eip150Block": 0,
+      "eip155Block": 0,
+      "eip158Block": 0,
+      "byzantiumBlock": 0,
+      "constantinopleBlock": 0,
+      "petersburgBlock": 0,
+      "istanbulBlock": 0,
+      "berlinBlock": 0,
+      "londonBlock": 0,
+      "mergeNets": {
+        "mainnet": {
+          "timestamp": 0
+        }
+      },
+      "terminalTotalDifficulty": "0",
+      "proofOfStake": true
+    },
+    "alloc": {
+      "0x00000": { "balance": "1000000000000000000000" }
+    },
+    "difficulty": "0",
+    "gasLimit": "8000000",
+    "nonce": "0x0",
+    "timestamp": "0"
+  }
+```
+
+A lot of these parameters are generic and not worth going too much in depth in. The most important piece of this file is the *chainId* field, which we set to 10600, this is just a random assortment of numbers that isn’t associated with any public network to ensure we don’t accidently connect to some random network we don’t intend to. 
+
+After the network is configured using the *genesis.json* file on each VM, the nodes can be initialized using the command:
 
 ```bash
 gcloud compute ssh $INSTANCE_NAME --zone=$ZONE --project=$PROJECT_ID --command="nohup geth --networkid 10600 --http --http.addr 0.0.0.0 --http.port 8545 --http.api 'eth,net,web3' --port 30303 --nodiscover > geth.log 2>&1 &"
