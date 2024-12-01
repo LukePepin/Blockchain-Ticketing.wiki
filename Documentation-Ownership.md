@@ -1,6 +1,6 @@
 - Matt Foley
- - Technology Decision Matrices (Weighted Backend Technology Decision Matrix) - 750 words
- - Blockchain (Using Ethereum, Public vs private network, How the private network works) - 1500 words
+  - Technology Decision Matrices (Weighted Backend Technology Decision Matrix) - 750 words
+  - Blockchain (Using Ethereum, Public vs private network, How the private network works) - 1500 words
 - Mohamad Hamadi
 - Makenzie Jones - 2397 total words
   - Technology Decision Matrices (Weighted Frontend Technology Decision Matrix) - 405 words
