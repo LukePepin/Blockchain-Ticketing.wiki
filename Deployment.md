@@ -1,7 +1,57 @@
-* Prerequisites
-* Software and hardware requirements.
-* Installation Guide
-* Step-by-step instructions for setting up the project.
+# Prerequisites
+
+There are some mandatory software to be able to run the project, without all these software the project will be unable to be ran, maintained, and further developed.
++ Node.js and Node Package Manager which are typically installed together. You can download Node on the official website https://nodejs.org/en
++ Git for Github operations. You can download Git on the official website: https://git-scm.com/downloads
++ Google Cloud SDK for cloud deployment. You can download the SDK on the official website: https://cloud.google.com/sdk/docs/install
++ A computer that has access to the internet and at least 1GB of space after installation of software.
+
+Ensure all software are installed in their desired/default locations unless you are capable to managing them directly.
+
+# Step-by-step instructions for setting up the project.
+
+After downloading the prerequisite software you can start contributing or run the program.
+
+- Cloning the existing public GitHub repository
+  - Go to the original GitHub repository and make sure to copy the HTTPS code: https://github.com/lpep64/Blockchain-Ticketing.git.
+  - Navigate to a desired directory that will house the code inside the repository.
+  - For example if you wish to have the project directly on your desktop:
+  ```
+  cd C:\Users\User\OneDrive\Desktop\
+  git init
+  git clone https://github.com/lpep64/Blockchain-Ticketing.git
+  ```
+- Install dependencies on the correct path
+  - Go to the project's root directory by running command in terminal:
+  ```
+  cd Blockchain-Ticketing
+  ```
+  - Install the dependencies and packages inside the root and vue-app directory
+  ```
+  npm install
+  cd vue-app
+  npm install
+  ```
+- Build the project for production and starting the project locally for viewing and development
+  - Go into the vue-app directory since that is where the app mainframe resides and build the project
+  ```
+  cd vue-app
+  npm run build
+  ```
+  - Next back out into the root directory and start the project
+  ```
+  cd ..
+  npm run start
+  ```
+  - The project should be running now on the localhost:8080. Check it yourself by entering localhost:8080 in your default browser
+
+- Google App Engine Deployment to Cloud
+  - Finally once the project looks good to you, stop the instance running by doing the command ```Ctrl + c``` in the terminal
+  - Deploy the application with the command
+  ```
+  gcloud app deploy
+  ```
+
 * Configuration
 * How to configure the project after installation.
 * Running the Project
