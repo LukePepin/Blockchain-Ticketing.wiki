@@ -1,7 +1,37 @@
-* Feature Overview
-* Brief summary of all features.
-* Detailed Feature Descriptions
-* In-depth explanation of each feature.
+# Feature Overview
+
+## Blockchain Ticketing will offer these following features initially to enhance the users experience
+
+1. **NetID Login and Logout**: This feature will allow the user to sign in with the University of Connecticut's existing central authentication service, Duo Mobile. Additionally the ability to sign out while inside the application.
+2. **Ticket Generation**: Ticket Generation will allow the user to generate a ticket that is accepted on the blockchain with the use of their NetId, therefore it can be used for any game it's generated for.
+3. **Ticket Transference**: Ticket transference will allow the user to receive a ticket or give another user with a valid NetId a ticket that they own.
+4. **Ticket Redemption**: Ticket redemption will allow the user to use the tickets in their possession whenever they want to enter a game. The existing ticket will then be invalid if used again. 
+5. **Ticket History Access**(maybe, if too hard to integrate, not part of mvp): Ticket history access will allow the user to view the existing history that is associated with their account, see the tickets they have generated and where it has been spent. Also to see who they sent the ticket to since the data is all stored on the blockchain.
+
+## What Each Feature Relies Upon
+
+### NetID Login and Logout
+
+The authentication feature is implemented using NodeJS. This particular feature pairs extremely well with Vue because Vue is a JavaScript framework and NodeJS is built right on-top of JavaScript to help run frameworks. Essentially the Nodejs framework allows us to run JS code on the server-side for both frontend and backend events. To enable and streamline the use of different development tools and frameworks, it typically involves utilizing a Node Package Manager. The manager simplifies the process of many dependencies and packages which allows the developers to focus on coding.
+
+The authentication feature requires the following packages:
++ Express, a Framework. Its a web application framework that handles HTTP request and responses.
++ Axios, a Library. Another HTTP type package, but it is used to send requests to external API's such as UCONN's login portal.
++ Cookie-Parser, a Middleware Library. It parses cookies, cookies can remember information passed along and therefore it will manage the session of the user.
+
+In NodeJS Packages are a collection of files created to better help developers that includes a package.json file and all of its subfolders that come along with the installation. Node Package Managers will do much of the heavy lifting to help packages interact with each other so the developer can worry about the coding. Packages are essentially code that will perform a task that has already been programmed by a different developer, so we can use the existing works that others have done with their permission.
+
+A Framework is a collection of libraries, tools, and pre-built components that developers use to build web applications on top of the Node.js runtime environment. 
+
+Libraries are...
+
+Cookie-parser is just a library that... 
+
+
+
+
+
+
 * Screenshots or diagrams if applicable.
 * User Stories
 * Examples of how users will interact with the features.
