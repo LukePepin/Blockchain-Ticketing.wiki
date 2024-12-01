@@ -10,5 +10,12 @@ UCONN's CAS implementation is based on three head components that are inline wit
 
 The three components are as follows. The end user, you or me, will log onto a web application. That web application will redirect us to 'login.uconn.edu' in which it will be forwarded towards a different CAS. After the application confirms the ticket exchange, we can be redirected to the page with a successful authentication and therefore the web application will be granted permissions to certain parts of our data. 
 
+![image](https://github.com/user-attachments/assets/c377f149-e114-499e-bf01-a12f713624c8)
+
 The CAS of UCONN relies on three backend sources--Kerberos, LDAP, and Active Directory. This will ensure redundancy if the authentication service is unavailable and will also test all possible backend sources to see if they are successful in connecting.
 
+Duo Mobile and the CAS are interconnected. UCONN deploys the CAS to all of its students, across the different applications such as HuskyCT and Student Admin. All students are paired with a set of credentials which is the NetID and password. Since this is a single authentication service, UCONN decides to integrate Duo Mobile to enhance security for its students. They require students to verify their identity through Duo Mobile after passing the CAS. This multi-factor authentication(MFA) allows for a robust security system protecting its users from malicious intent.
+
+Duo Mobile's whole premise is that it's a security application developed to address concerns of users seeking protection against unauthorized access. One way it provides this is by multi-factor authenticating(MFA). It thereby requires a second from of verification which the user sets, which only enforces security even more.
+
+The reason for the Blockchain Ticketing App to be using the built in ecosystem that UCONN deploys is because all applications that are relevant to UCONN services should be uniform in nature. So that users understand it is a legitimate site and that they are safe if they want to use the service. The service aims to streamline the purchasing and transference of tickets for students, offering both security and good user experience. UCONN's CAS and Duo Mobile ensures that only authorized users can purchase, access, and manage their tickets all the while leveraging MFA to safeguard transactions while connecting with robust systems already in place.
