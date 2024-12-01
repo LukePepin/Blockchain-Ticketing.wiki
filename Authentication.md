@@ -1,1 +1,14 @@
-TODO: Tyler
+# What is the best way to Authenticate in the context of the University of Connecticut?
+
+Duo Mobile and UCONN's Central Authentication Service(CAS). 
+
+CAS is the solution that addresses the issue of having multiple sign-ons by enabling users to have access to accounts across a whole bunch of different web applications with just a single set of credentials. They allow web services to be aligned with CAS to authenticate one authoritative organization that manages basically all the different sign-ons. It can effectively lessen the burden that is imposed on the user and the web application, because the application will not need to manually handling private information. Leave it to the professionals, right? CAS can also assert user information once the application has authenticated and been authorized by the CAS, thereby getting information directly in the "form of LDAP attributes and values"(iam.uconn.edu/cas).
+
+In order to work, the CAS client must interact with a available CAS server. There are numerous different client configurations on the internet such as phpCAS, ApacheCAS, and JavaCAS. They all essentially do the authentication through CAS, but in their own unique way. Different programming languages that are attributed to each unique project must conform to the CAS client configurations, so the CAS server knows what to do. Some are definitely easier to work with than others so just choose based on viability, ease of use, experience, and preference. In the case of the project, we went with Node.JS CAS configuration because the entire project is compiled based on Vue, JavaScript, and Node. It is easier to integrate the authentication with the existing programming language rather than trying to implement with a completely different language such as phpCAS.
+
+UCONN's CAS implementation is based on three head components that are inline with a methodology of high availability configuration. Meaning the service provided will be optimized to be running with minimal if not, no down time. The servers been distributed to multiple data centers in case of a disaster that would lead the system to shut down. As a institution where it is vital to have always running systems, it is smart that the CAS will be implemented as to match the requirements. 
+
+The three components are as follows. The end user, you or me, will log onto a web application. That web application will redirect us to 'login.uconn.edu' in which it will be forwarded towards a different CAS. After the application confirms the ticket exchange, we can be redirected to the page with a successful authentication and therefore the web application will be granted permissions to certain parts of our data. 
+
+The CAS of UCONN relies on three backend sources--Kerberos, LDAP, and Active Directory. This will ensure redundancy if the authentication service is unavailable and will also test all possible backend sources to see if they are successful in connecting.
+
