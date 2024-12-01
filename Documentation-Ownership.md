@@ -5,5 +5,6 @@
   - Data Flow - 1333 words
   - Backend (Controllers, Models, Routes, Configuration and Utility Files) - 659 words
 - Luke Pepin
-- Tyler Wang - 785 Total So Far
+- Tyler Wang - 1493 Total So Far
   - Features(First Feature, NetID login and logout) - 785 words
+  - Authentication(new) - 708 words
