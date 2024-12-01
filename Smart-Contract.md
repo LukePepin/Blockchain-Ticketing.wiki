@@ -1,3 +1,5 @@
+# How to Test Smart CA:
+
 ## Overview
 
 This documentation provides a step-by-step guide on how to test the Ticketing System's core functionality. The focus is on validating and hashing a student's NetID and using it to generate a blockchain-based ticket. By following this guide, you will understand how to ensure the system works as intended, from hashing a valid NetID to creating a verifiable ticket on the blockchain.
