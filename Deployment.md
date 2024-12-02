@@ -2,7 +2,7 @@
 
 There are some mandatory software to be able to run the project, without all these software the project will be unable to be ran, maintained, and further developed.
 
-+ VsCode is optional, you can use other tools such as Vim, but VsCode is an open-source code editor that allows developers to write and work on code easily, works well with GitHub and has many extensions that can boost code production.
++ VsCode is optional, you can use other tools such as Vim, but VsCode is an open-source code editor that allows developers to write and work on code easily, works well with GitHub and has many extensions that can boost code production. You can download VsCode on the official website: https://code.visualstudio.com/download
 + Node.js and Node Package Manager which are typically installed together. You can download Node on the official website https://nodejs.org/en
 + Git for Github operations. You can download Git on the official website: https://git-scm.com/downloads
 + Google Cloud SDK for cloud deployment. You can download the SDK on the official website: https://cloud.google.com/sdk/docs/install
@@ -31,7 +31,7 @@ Before anything, you need to know how to set up your system environment variable
 
 After downloading the prerequisite software and the setup of the system variables, you can start contributing or run the program.
 
-- Using either VsCode or another text editor clone the existing public GitHub repository
+- Using either VsCode or another text editor, clone the existing public GitHub repository
   - Go to the original GitHub repository and make sure to copy the HTTPS code: https://github.com/lpep64/Blockchain-Ticketing.git.
   - Navigate to a desired directory that will house the code inside the repository.
   - For example if you wish to have the project directly on your desktop:
