@@ -7,7 +7,8 @@
   - Data Flow - 1333 words
   - Backend (Controllers, Models, Routes, Configuration and Utility Files) - 659 words
 - Luke Pepin
-- Tyler Wang - 2011 Total So Far
+- Tyler Wang - 2011 Words Total So Far & 5 Pictures
   - Features(First Feature, NetID login and logout) - 785 words
-  - Authentication(new) - 708 words
-  - Deployment (prerequisite and step by step) - 518 words
+  - Authentication(new) - 708 words & 1 Picture
+  - Deployment (prerequisite and step by step) - 518 words & 4 Pictures
+  - I have 1 picture in Authentication explaining UCONN CAS setup, pictures can be counted as words if instructor agrees. Then 4 pictures in Deployment.
