@@ -14,6 +14,7 @@ Important Aspects
   - [Authentication](https://github.com/lpep64/Blockchain-Ticketing/wiki/Authentication)
   - [Blockchain](https://github.com/lpep64/Blockchain-Ticketing/wiki/Blockchain)
   - [Data Flow](https://github.com/lpep64/Blockchain-Ticketing/wiki/Data-Flow)
+  - [Features](https://github.com/lpep64/Blockchain-Ticketing/wiki/Features)
 
 [Deployment](https://github.com/lpep64/Blockchain-Ticketing/wiki/Deployment)
 
