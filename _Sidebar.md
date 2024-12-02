@@ -9,6 +9,7 @@ Architecture
   - [Technology Decision Matrices](https://github.com/lpep64/Blockchain-Ticketing/wiki/Technology-Decision-Matrices)
   - [General Architecture and Workflow](https://github.com/lpep64/Blockchain-Ticketing/wiki/General-Architecture-and-Workflow)
   - [Backend](https://github.com/lpep64/Blockchain-Ticketing/wiki/Backend)
+  - [Blockchain](https://github.com/lpep64/Blockchain-Ticketing/wiki/Blockchain)
 
 [Data Flow](https://github.com/lpep64/Blockchain-Ticketing/wiki/Data-Flow)
 
