@@ -80,3 +80,6 @@ web3.eth.net.isListening()
   .catch(e => console.error('Connection failed', e));
 ```
 
+From here the contract is compiled through the `solc JS` extension and the contract’s ABI and bytecode are extracted. These 2 components of the contract are what gets sent to the Ethereum network to describe how the contract works. They are also saved in `contractABI.json` and `contractBytecode.txt` as other the node interface code will need them to operate.
+
+From here these are used to send a web3 request to our node to deploy the contract. It’s worth noting that a Ethereum wallet registered on the Sepolia network is required for this step as that is where gas fees will be taken from. Web3 request then returns the contract’s address which is stored to be used in the node interface.
