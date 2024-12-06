@@ -6,6 +6,8 @@
   - Technology Decision Matrices (Weighted Frontend Technology Decision Matrix) - 405 words
   - Data Flow - 1333 words
   - Backend (Controllers, Models, Routes, Configuration and Utility Files) - 659 words
+  - Privacy and Confidentiality - 1182 words
+  - Agile - 
 - Luke Pepin - 2008 total Words
   - Frontend - 260 words
   - Home - 321
