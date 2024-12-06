@@ -66,3 +66,17 @@ After this API request is formulated, it is sent to the URL with the access toke
 
 ## Deploying the smart contract ##
 
+Now that we have our node set up we can deploy a smart contract to the network. Once again we have some options as to how we can go about this, we can either deploy it through a third party like metamask or we can go through the node(s) we have created and deploy it that way. Once again we opted for the option that is a little more complicated, but a lot easier on the future clients, that being deploying through our node.
+
+The code for this can be fround in `backend/blockchain/deployContract.js` and is relatively straightforward. The main thing to highlight is that the user is actually prompted for the API key here. This decision was reluctantly made because the google cloud API doesn’t offer any way to fetch an API key without jumping through a lot of hoops, and hardcoding an API key in code is never a good idea so this was the best option. It is easy for a future client to obtain an API key however, they can very easily find it on the Google Cloud console and either write it down or store it in another secure place as it never changes.
+
+From here a node is connected to through its `web3` endpoint and the connection is verified via this block of code:
+
+```javascript
+const web3 = new Web3(new Web3.providers.HttpProvider(`https://${endpoint}?key=${key}`));
+
+web3.eth.net.isListening()
+  .then(() => console.log('Connected to Ethereum node'))
+  .catch(e => console.error('Connection failed', e));
+```
+
