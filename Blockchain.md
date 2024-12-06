@@ -17,7 +17,7 @@ Second, we decided we needed to store more information in the smart contract on 
 This may all seem like it private networks are a great solution to this problem. However, there is a big problem with private networks, ease of use. This issue comes from the fact that none of our members have experience with this kind of technology. We didn’t know how complicated setting up a private Ethereum network was when we started to attempt is but after running into roadblock after roadblock, we made the decision that this part of the project would not be done in time for our MVP demonstration. We hope to get this feature up and running by the time the final version comes out but as of right now this portion of the project is being put on hold while we address getting the rest of it working.
 So, we can’t use a private network, and we can’t use a public one either, what are our other options? The most straightforward answer to that question is using the Sepolia test network for Ethereum. This sub-network mimics the Ethereum public network almost exactly however the key difference is that Ethereum on this network is worth basically nothing so gas prices are much cheaper to the point where it’s very manageable for us to deploy our contract and call some basic methods on it for testing and demonstration purposes.
 
-### Steps for Creating the Network ###
+# Steps for Creating the Network #
 
 For us to use the Sepolia network in our project we need to accomplish 3 things
 1. Deploy a node using google cloud
@@ -25,95 +25,44 @@ For us to use the Sepolia network in our project we need to accomplish 3 things
 3. Create an interface to call methods defined by that contract.
 
 
+## Deploying a Node ##
 
-# How the Private Network is Created #
-## VPC Setup ## 
+Google Cloud offers two ways to deploy nodes, the first of which is a manual way that allows users to easily create nodes on the Google Cloud website. The second is to do it through an API request. We opted for using an API request, this is because when doing it on their website the future clients needs to know a lot of information about blockchain to fill in the required fields for the node parameters. The way we have it set up now all a future clients would need to do is run a script and the node would be created automatically.
 
-The private network is hosted on our own Virtual Private Cloud (VPC). This is very important because this network is completely isolated from the rest of the cloud, meaning we control all the security parameters so we can securely run the VM’s that host our nodes and validators. 
+The script in question can be found in `backend/blockchain/nodeSetup.js`. The script begins by setting up some imports which I won’t go into detail explaining, but immediately after you will see the line:
 
-The code used to create the VPC is found in `backend/blockchain/VPC-setup.sh`. Looking at this file you might realize that it is a bash script rather than something written in JavaScript. This differs from the rest of the project as the creaton of the VPC mainly relies on using the gcloud compute command in many ways. This command is most easily used through a bash script as it is really meant for someone to just execute it in a terminal, which is why bash scripts are used here and the rest of the blockchain network setup. 
-
-The contents of this script are relatively straightforward, the VPC is created through this command:
-
-```bash
-gcloud compute networks create $VPC_NAME --subnet-mode=custom --project=$PROJECT_ID
+```javascript
+const accessToken = execSync('gcloud auth print-access-token').toString().trim();
 ```
-From there a subnet is created and two firewall rules are setup. The first rule is created by the following code:
 
-```bash
-gcloud compute firewall-rules create $FIREWALL_NAME \
-    --network=$VPC_NAME \
-    --allow=tcp:8545,tcp:30303 \
-    --source-ranges="10.0.0.0/24" \
-    --target-tags="ethereum-node,validator-node" \
-    --project=$PROJECT_ID
+This line is incredibly important and will be used in future code in this section. What it does is executes a child process asking for a Google Cloud access token. This access token is what allows us to make requests to the API locally and it gives the added benefit of a lot of extra security. Since this uses the gcloud command, whoever runs this code will have their google cloud account validated to make sure they have permission on our project. That means if someone were to run this code from outside our project network they would be denied access to the API and wouldn’t be able to create unwanted nodes either maliciously or accidentally. 
 
-```
-The rule is created to allow Ethereum related traffic on the blockchain nodes through allowing tcp traffic on ports 8545 and 30303 which are typically the ports Ethereum networks use to communicate with each other.
+The next important piece of this script is asking the future clients how many nodes they would like to create. Since these are still private nodes they only handle transaction requests coming from our project, meaning the only real reason to increase the node count is if there is reason to believe there will be a high amount of ticket transactions coming through. For our MVP only one node is necessary since very few transactions will be made during testing.
 
-The second rule is created by the following code and is created to allow the use of SSH traffic to the blockchain nodes.
+The next important part of this script is the API request itself, structured as follows.
 
-```bash
-gcloud compute firewall-rules create allow-ssh-blockchain \
-    --network=blockchain-private-network \
-    --allow=tcp:22 \
-    --source-ranges=0.0.0.0/0 \
-    --target-tags=ethereum-node,validator-node \
-    --description="Allow SSH access to nodes in blockchain-private-network"
-```
-This is needed because we need to SSH into the VMs hosting each node to configure the network. Right now you might notice that the SSH is allowed from any IP address which is a security vulnerability but the alternative to this method is rather complex and requires a lot of coordination from our development team and Google Cloud still offers enough security for to make this not a huge concern for the moment while we are just trying to get a MVP up and running.
-
-## Node Setup ## 
-
-The blockchain nodes themselves are setup using VMs hosted in our VPC network in Google Cloud. There isn’t a realistic alternative to this so the choice to use this method was straightforward. 
-
-The code used to create the nodes is found in `backend/blockchain/Node-setup.sh` which for the same reason as the VPC code is a bash script. The code to create the VM instances is relatively straightforward, the most important piece of that code is here --tags="ethereum-node" which tags the VM as an etherum node, allowing for the firewall rules from the VPC to apply to the VMs for the nodes. Another thing you may notice is the sleep command used right after the VMs are created. This is because it takes the network some time to apply the firewall rules to the new VM instance, this was actually a big issue during the development of the code as if you jump into SSHing into the node immediately after its created the firewall won’t recognize that it is actually allowed behavior and the script will crash. From our testing 30 seconds is more time than the firewall needs to recognize the node, but it’s better to stay on the safe side and allow the network plenty of time. 
-
-After the nodes are created all the required software is installed and updated on the VMs which takes around 3-5 minutes for each node but it’s all straightforward and done by SSHing into the VMs and installing through the terminal. 
-
-From here we setup the network with GETH which is a command line tool that allows users to run an Ethereum node, interact with the blockchain, and deploy smart contracts. This process again is straightforward. First a validator Ethereum address is created, this will be the address that validates all the transactions and the address that the smart contract is deployed to. The reason this is so important is that Ethereum needs to be given to this account when the node is created. This isn’t “real” Ethereum as it holds no value since we aren’t on the Ethereum main-net but we use it to pay the gas fees on our network. Earlier we said that switching to a private network eliminates gas fees, which isn’t entirely true, they do still exist, however we can pay them with this non-real Ethereum we allocate to ourselves in the network creation making the gas fees cost us nothing. The networks specific configuration is given in the form of a genesis.json file, which is hardcoded into this script. That file is as follows:
-
-```json
-{
-    "config": {
-      "chainId": 10600,
-      "homesteadBlock": 0,
-      "eip150Block": 0,
-      "eip155Block": 0,
-      "eip158Block": 0,
-      "byzantiumBlock": 0,
-      "constantinopleBlock": 0,
-      "petersburgBlock": 0,
-      "istanbulBlock": 0,
-      "berlinBlock": 0,
-      "londonBlock": 0,
-      "mergeNets": {
-        "mainnet": {
-          "timestamp": 0
-        }
+```javascript
+const request_data = {
+      blockchainType: "ETHEREUM",
+      privateServiceConnectEnabled: false,
+      ethereumDetails: {
+        consensusClient: "LIGHTHOUSE",
+        executionClient: "GETH",
+        apiEnableAdmin: false,
+        apiEnableDebug: false,
+        network: "TESTNET_SEPOLIA”
+        nodeType: "full"
       },
-      "terminalTotalDifficulty": "0",
-      "proofOfStake": true
-    },
-    "alloc": {
-      "0x00000": { "balance": "1000000000000000000000" }
-    },
-    "difficulty": "0",
-    "gasLimit": "8000000",
-    "nonce": "0x0",
-    "timestamp": "0"
-  }
+      labels: {
+        environment: "development"
+      },
+    }
+
 ```
 
-A lot of these parameters are generic and not worth going too much in depth in. The most important piece of this file is the *chainId* field, which we set to 10600, this is just a random assortment of numbers that isn’t associated with any public network to ensure we don’t accidently connect to some random network we don’t intend to. 
+As you can see this specifies the type of blockchain as Ethereum, which as described above was the best option for our project. Next we set ```“privateServiceConnectEnabled”``` to false, which allows the node to have public endpoints. These endpoints still require secure API keys to access so the node still isn’t necessarily a public node.It also describes lighthouse and geth (go-ethereum) for consensus and execution clients. The decision to go with these over other options was relatively straightforward as not only are they recommended by Google, but they are also the most widely used and well documented options. The last important aspect is the network field which we designate to Sepolia for the reasons described above.
 
-After the network is configured using the *genesis.json* file on each VM, the nodes can be initialized using the command:
+After this API request is formulated, it is sent to the URL with the access token we obtained as a header and the node is created. It’s worth noting that the node takes about 30 minutes to actually be created which really isn’t too bad but where the problem lies is the time it takes to sync with the network. The node can take a good 10-12 hours to fully sync with the rest of the Sepolia network and there really isn’t anything we can do to speed that process up. During this syncing time most requests to interact with the network either wont behave as intended or will be outright denied. That’s why it’s important for this script to be thought of separately from the rest of the projects codebase as it needs ran well ahead of time for the project to function at all.
 
-```bash
-gcloud compute ssh $INSTANCE_NAME --zone=$ZONE --project=$PROJECT_ID --command="nohup geth --networkid 10600 --http --http.addr 0.0.0.0 --http.port 8545 --http.api 'eth,net,web3' --port 30303 --nodiscover > geth.log 2>&1 &"
-```
-
-This long command essentially starts the GETH node on ou8r private network and designates it as a background process so that even after the SSH session is closed the node will still be up and running in the background.
-
-## Validator Setup ###
+## Deploying the smart contract ##
 
