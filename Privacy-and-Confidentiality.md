@@ -1,5 +1,4 @@
 # Privacy and Confidentiality in Blockchain-Based Ticketing Systems
-***Makenzie Jones - Senior Design CSE Team 45***
 
 
 ## Introduction
