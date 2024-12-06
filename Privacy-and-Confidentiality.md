@@ -1,6 +1,3 @@
-# Privacy and Confidentiality in Blockchain-Based Ticketing Systems
-
-
 ## Introduction
 
 Privacy and confidentiality are essential considerations in the design of our blockchain-based ticketing system for UConn athletic events. While blockchain technology emphasizes transparency, safeguarding sensitive information such as student data requires balancing openness and security. This paper explores the protection of student information while maintaining system transparency and accessibility, focusing on an implementation using Ethereum smart contracts and off-chain storage. The system must ensure privacy and security without compromising functionality, particularly given the importance of protecting student data.
