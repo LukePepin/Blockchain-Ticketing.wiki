@@ -2,12 +2,12 @@
   - Technology Decision Matrices (Weighted Backend Technology Decision Matrix) - 750 words
   - Blockchain (Using Ethereum, Public vs private network, How the private network works) - 1500 words
 - Mohamad Hamadi
-- Makenzie Jones - 2397 total words
+- Makenzie Jones - 4729 total words
   - Technology Decision Matrices (Weighted Frontend Technology Decision Matrix) - 405 words
   - Data Flow - 1333 words
   - Backend (Controllers, Models, Routes, Configuration and Utility Files) - 659 words
   - Privacy and Confidentiality - 1182 words
-  - Agile - 
+  - Agile - 1150 words
 - Luke Pepin - 2008 total Words
   - Frontend - 260 words
   - Home - 321
