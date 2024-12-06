@@ -14,7 +14,17 @@ First, Ethereum saw a price increase. Throughout the last few months Ethereum ha
 
 Second, we decided we needed to store more information in the smart contract on the blockchain. Gas prices are directly tied to how much data is transferred for each method call on the smart contract. Initially we were just planning on storing a userID and a ticketID as a key-value pair within the smart contract, however as the project progressed, we realized we were going to need to store some more information on the blockchain. This is because if we went with our initial method, we’d need to have some off chain database that relates a ticketID to all that tickets attributes, like eventID and seatID. We also decided that is very important for users to be able to hold more than one ticket at a time as usually students hold tickets to multiple games at once. 
 
-These two changes were enough to push us to instead create our own private network where gas fees wouldn’t be a factor at all, meaning we would only have to pay for the computing power to host this private network which was something that fit into our budget much easier.
+This may all seem like it private networks are a great solution to this problem. However, there is a big problem with private networks, ease of use. This issue comes from the fact that none of our members have experience with this kind of technology. We didn’t know how complicated setting up a private Ethereum network was when we started to attempt is but after running into roadblock after roadblock, we made the decision that this part of the project would not be done in time for our MVP demonstration. We hope to get this feature up and running by the time the final version comes out but as of right now this portion of the project is being put on hold while we address getting the rest of it working.
+So, we can’t use a private network, and we can’t use a public one either, what are our other options? The most straightforward answer to that question is using the Sepolia test network for Ethereum. This sub-network mimics the Ethereum public network almost exactly however the key difference is that Ethereum on this network is worth basically nothing so gas prices are much cheaper to the point where it’s very manageable for us to deploy our contract and call some basic methods on it for testing and demonstration purposes.
+
+### Steps for Creating the Network ###
+
+For us to use the Sepolia network in our project we need to accomplish 3 things
+1. Deploy a node using google cloud
+2. Deploy a smart contract to the network
+3. Create an interface to call methods defined by that contract.
+
+
 
 # How the Private Network is Created #
 ## VPC Setup ## 
