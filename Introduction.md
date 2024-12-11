@@ -67,7 +67,3 @@ The main objectives of this project are:
 ### Other
 - **License**: Licensing terms for the project.
 - **Contact**: Contact information for further inquiries or support.
-
----
-
-This structure ensures that the introduction page provides a clear and concise overview while directing users to more detailed sections as needed. Let me know if there's anything else you'd like to adjust or add!
