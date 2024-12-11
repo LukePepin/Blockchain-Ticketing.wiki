@@ -8,13 +8,6 @@ This project aims to address the issue of black-market ticket resales at the Uni
 - **Secure Ticket Distribution**: Ensure fair and secure ticket distribution, even during high-demand periods.
 - **Administrative Control**: Prevent unauthorized resales by allowing only authorized administrators to transfer tickets.
 
-## Team Members
-- Matt Foley
-- Mohamad Hamadi
-- Makenzie Jones
-- Luke Pepin
-- Tyler Wang
-
 ## Project Proposal
 The University of Connecticut (UConn) is a Division I athletic institution, recognized as one of the "best colleges for sports." With a history of highly competitive teams, including recent back-to-back Men's Basketball national titles, the demand for tickets to UConn games has surged. This project aims to develop a blockchain system that links each student ticket to the purchaser's PeopleSoft ID, requiring both the ticket and ID for entry. Only administrators would have the authority to transfer tickets, effectively eliminating the black-market resale of student tickets.
 
