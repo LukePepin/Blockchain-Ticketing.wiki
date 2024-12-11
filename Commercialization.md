@@ -1,4 +1,4 @@
-# Paper 2: Commercialization Issue for a Blockchain-Based Ticketing System
+# Commercialization Issue for a Blockchain-Based Ticketing System
 
 ## Introduction
 The commercialization of a blockchain-based ticketing system, designed for use in university events, requires careful planning and strategic decisions. This process involves several key considerations, including whether to form a new company, seek external investment, and how to price and release the product in phases. The blockchain technology at the core of this system offers numerous advantages, such as enhanced security, transparency, and the ability to create a decentralized solution that minimizes the issues often associated with traditional ticketing systems. This paper explores specific commercialization strategies for this system, focusing on funding, ownership considerations, pricing, and the approach to market entry. 
