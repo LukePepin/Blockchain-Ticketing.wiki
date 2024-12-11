@@ -1,4 +1,3 @@
-### Introduction
 The frontend of the Blockchain Ticketing project is built using **Vue.js** and is served by an **Express** server on **Google Cloud**. This setup ensures a responsive and dynamic user interface, coupled with robust backend support.
 
 ### Key Features
@@ -88,29 +87,6 @@ Errors from the backend are caught and appropriate messages are displayed to the
 
 ### Security Considerations
 Data is protected using HTTPS for secure communication, and sensitive information like user credentials is hashed before being sent. User credentials are hashed using Web3's keccak256 function before being processed.
-
-### Code Snippets and Examples
-**Example of an API call from the frontend to the backend**:
-```javascript
-const response = await axios.post('/api/generate-ticket', {
-    netID: netid.value,
-    eventID: eventid.value,
-    seatInfo: seatid.value
-});
-```
-
-**Processing and displaying the response in the frontend**:
-```javascript
-const submitForm = async () => {
-    const response = await axios.post('/api/generate-ticket', {
-        netID: netid.value,
-        eventID: eventid.value,
-        seatInfo: seatid.value
-    });
-    notificationMessage.value = "Transaction processing check back in a few minutes";
-    showModal.value = true;
-};
-```
 
 ### Conclusion
 Vue.js and NodeJS work together to create a seamless user experience, with NPM managing dependencies and packages. This integration allows for efficient development and a robust, scalable application.
