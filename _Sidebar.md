@@ -29,5 +29,6 @@
 - [Authentication](https://github.com/lpep64/Blockchain-Ticketing/wiki/Authentication)
 
 ## Other
+- [Future Work](https://github.com/lpep64/Blockchain-Ticketing/wiki/Future-Work)
 - [License](https://github.com/lpep64/Blockchain-Ticketing/wiki/License)
 - [Contact](https://github.com/lpep64/Blockchain-Ticketing/wiki/Contact)
