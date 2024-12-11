@@ -57,14 +57,14 @@ Welcome to the Blockchain Ticketing System project documentation. This guide wil
 - [Data Flow](https://github.com/lpep64/Blockchain-Ticketing/wiki/Data-Flow): Diagrams and explanations of data flow within the system.
 
 ### Development Methodologies
-- **Agile, Scrum, Kanban**: Application of these methodologies in the project.
+- **[Agile](https://github.com/lpep64/Blockchain-Ticketing/wiki/Agile), [Scrum](https://github.com/lpep64/Blockchain-Ticketing/wiki/Scrum), [Kanban](https://github.com/lpep64/Blockchain-Ticketing/wiki/Kanban)**: Application of these methodologies in the project.
 
 ### Realistic Issues for Development
-- **Funding**: Discussion of potential funding sources.
-- **Commercialization**: Plans for bringing the project to market.
-- **Ethical and Legal**: Ethical and legal considerations.
-- **Privacy and Confidentiality**: Protection of user data.
-- **Authentication**: Comprehensive details on authentication.
+- [Funding](https://github.com/lpep64/Blockchain-Ticketing/wiki/Funding): Discussion of potential funding sources.
+- [Commercialization](https://github.com/lpep64/Blockchain-Ticketing/wiki/Commercialization): Plans for bringing the project to market.
+- [Ethical and Legal](https://github.com/lpep64/Blockchain-Ticketing/wiki/Ethical-and-Legal): Highlights some of Ethical and legal considerations and concerns.
+- [Privacy and Confidentiality](https://github.com/lpep64/Blockchain-Ticketing/wiki/Privacy-and-Confidentiality): Intent for the protection of user data.
+- [Authentication](https://github.com/lpep64/Blockchain-Ticketing/wiki/Authentication): Comprehensive details on authentication.
 
 ### Other
 - [License](https://github.com/lpep64/Blockchain-Ticketing/wiki/License): Licensing terms for the project.
