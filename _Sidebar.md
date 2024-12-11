@@ -14,6 +14,7 @@ Architecture
 Important Aspects
   - [Authentication](https://github.com/lpep64/Blockchain-Ticketing/wiki/Authentication)
   - [Blockchain](https://github.com/lpep64/Blockchain-Ticketing/wiki/Blockchain)
+  - [Smart Contracts](https://github.com/lpep64/Blockchain-Ticketing/wiki/Smart-Contract)
   - [Data Flow](https://github.com/lpep64/Blockchain-Ticketing/wiki/Data-Flow)
   - [Features](https://github.com/lpep64/Blockchain-Ticketing/wiki/Features)
 
