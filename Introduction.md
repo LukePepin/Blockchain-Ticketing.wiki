@@ -37,22 +37,24 @@ The main objectives of this project are:
 - **Stakeholders**: UConn athletic department, IT services, and the broader university community.
 
 ## Navigation Overview
-- **Home**: Provides an overview of the project.
-- **Introduction**: Offers background information and objectives.
-- **Features**: Details the key features of the blockchain ticketing system.
-- **Deployment**: Instructions for deploying the application.
-- **Documentation Ownership**: Information on who maintains the documentation.
+Welcome to the Blockchain Ticketing System project documentation. This guide will help you navigate through the various sections, providing detailed insights into our project's architecture, features, and development methodologies.
+
+- [Home](https://github.com/lpep64/Blockchain-Ticketing/wiki/Home): Provides an overview of the project.
+- [Introduction](https://github.com/lpep64/Blockchain-Ticketing/wiki/Introduction): Offers background information and objectives.
+- [Features](https://github.com/lpep64/Blockchain-Ticketing/wiki/Features): Details the key features of the blockchain ticketing system.
+- [Deployment](https://github.com/lpep64/Blockchain-Ticketing/wiki/Deployment): Instructions for deploying the application.
+- [Documentation Ownership](https://github.com/lpep64/Blockchain-Ticketing/wiki/Documentation-Ownership): Information on who maintains the documentation.
 
 ### Architecture
-- **Technology Decision Matrices**: Analysis of technology choices for frontend and backend.
-- **Frontend**: Details on the chosen frontend technology and implementation.
-- **Backend**: Information on the backend technology and architecture.
+- [Technology Decision Matrices](https://github.com/lpep64/Blockchain-Ticketing/wiki/Technology-Decision-Matrices): Analysis of technology choices for frontend and backend.
+- [Frontend](https://github.com/lpep64/Blockchain-Ticketing/wiki/Frontend): Details on the chosen frontend technology and implementation.
+- [Backend](https://github.com/lpep64/Blockchain-Ticketing/wiki/Backend): Information on the backend technology and architecture.
 
 ### Important Aspects
-- **Authentication**: Explanation of authentication mechanisms.
-- **Blockchain**: Description of the blockchain technology used.
-- **Smart Contracts**: Details on the smart contracts and their role.
-- **Data Flow**: Diagrams and explanations of data flow within the system.
+- [Authentication](https://github.com/lpep64/Blockchain-Ticketing/wiki/Authentication): Explanation of authentication mechanisms.
+- [Blockchain](https://github.com/lpep64/Blockchain-Ticketing/wiki/Blockchain): Description of the blockchain technology used.
+- [Smart Contracts](https://github.com/lpep64/Blockchain-Ticketing/wiki/Smart-Contract): Details on the smart contracts and their role.
+- [Data Flow](https://github.com/lpep64/Blockchain-Ticketing/wiki/Data-Flow): Diagrams and explanations of data flow within the system.
 
 ### Development Methodologies
 - **Agile, Scrum, Kanban**: Application of these methodologies in the project.
@@ -65,5 +67,5 @@ The main objectives of this project are:
 - **Authentication**: Comprehensive details on authentication.
 
 ### Other
-- **License**: Licensing terms for the project.
-- **Contact**: Contact information for further inquiries or support.
+- [License](https://github.com/lpep64/Blockchain-Ticketing/wiki/License): Licensing terms for the project.
+- [Contact](https://github.com/lpep64/Blockchain-Ticketing/wiki/Contact): Contact information for further inquiries or support.
