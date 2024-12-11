@@ -36,13 +36,6 @@ The primary goals of this project are:
 - **Secondary Users**: UConn administrators who will manage the ticketing system.
 - **Stakeholders**: UConn athletic department, IT services, and the broader university community.
 
-## Technologies Used
-- **Frontend**: Vue.js for building the user interface.
-- **Backend**: Express.js for server-side logic.
-- **Blockchain**: Ethereum or Hyperledger Fabric for secure ticket management.
-- **Hosting**: Google Cloud for deploying and hosting the application.
-- **Database**: MongoDB or PostgreSQL for storing non-sensitive ticketing data.
-
 ## Security
 Security is crucial for our project because it ensures that the system isn't compromised by unauthorized users or exploited to create fraudulent tickets. By preventing fraud, the system maintains trust with both the university and the students, ensuring that only eligible students receive valid tickets. With a blockchain solution, the immutability of the ledger and cryptographic verification provide strong defenses against tampering and ticket duplication. However, security isn't the biggest factor for a few reasons:
 
