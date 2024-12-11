@@ -14,14 +14,15 @@
   - Privacy and Confidentiality - 1182 words
   - Agile - 1150 words
 
-- Luke Pepin - XXX total Words
+- Luke Pepin - 4047 total Words
+  - Home - 209 words (Not Included Navigation)
+  - Introduction - 718 words (Includes Navigation + Extra Context)
   - Frontend - 458 words
-  - Home - 321
-  - Footer - 111
-  - Sidebar - 102
-  - License - 170
-  - Contact - 28
-  - Introduction - 1016
+  - License - 170 words
+  - Footer - 48 words (Only includes Acknowledgments due to other information being repeated)
+  - Wiki running total P3 - 1603 words 
+  - Kanban P1 - 1145 words
+  - Ethical and Legal P2 - 1299 words
 
 - Tyler Wang - 2011 Words Total So Far & 5 Pictures
   - Features(First Feature, NetID login and logout) - 785 words
