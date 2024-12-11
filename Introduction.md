@@ -67,5 +67,6 @@ Welcome to the Blockchain Ticketing System project documentation. This guide wil
 - [Authentication](https://github.com/lpep64/Blockchain-Ticketing/wiki/Authentication): Comprehensive details on authentication.
 
 ### Other
+- [Future Work](https://github.com/lpep64/Blockchain-Ticketing/wiki/Future-Work): Future plans and development goals.
 - [License](https://github.com/lpep64/Blockchain-Ticketing/wiki/License): Licensing terms for the project.
 - [Contact](https://github.com/lpep64/Blockchain-Ticketing/wiki/Contact): Contact information for further inquiries or support.
