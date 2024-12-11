@@ -14,8 +14,8 @@
   - Privacy and Confidentiality - 1182 words
   - Agile - 1150 words
 
-- Luke Pepin - 2008 total Words
-  - Frontend - 260 words
+- Luke Pepin - XXX total Words
+  - Frontend - 458 words
   - Home - 321
   - Footer - 111
   - Sidebar - 102
