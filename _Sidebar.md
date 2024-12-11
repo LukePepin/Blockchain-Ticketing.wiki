@@ -2,22 +2,21 @@
 - [Home](https://github.com/lpep64/Blockchain-Ticketing/wiki/Home)
 - [Introduction](https://github.com/lpep64/Blockchain-Ticketing/wiki/Introduction)
 - [Features](https://github.com/lpep64/Blockchain-Ticketing/wiki/Features)
+- [Deployment](https://github.com/lpep64/Blockchain-Ticketing/wiki/Deployment)
+- [Documentation Ownership](https://github.com/lpep64/Blockchain-Ticketing/wiki/Documentation-Ownership)
 
-Architecture
+# Architecture
   - [Technology Decision Matrices](https://github.com/lpep64/Blockchain-Ticketing/wiki/Technology-Decision-Matrices)
   - [General Architecture and Workflow](https://github.com/lpep64/Blockchain-Ticketing/wiki/General-Architecture-and-Workflow)
   - [Frontend](https://github.com/lpep64/Blockchain-Ticketing/wiki/Frontend)
   - [Backend](https://github.com/lpep64/Blockchain-Ticketing/wiki/Backend)
 
-Important Aspects
+# Important Aspects
   - [Authentication](https://github.com/lpep64/Blockchain-Ticketing/wiki/Authentication)
   - [Blockchain](https://github.com/lpep64/Blockchain-Ticketing/wiki/Blockchain)
   - [Smart Contracts](https://github.com/lpep64/Blockchain-Ticketing/wiki/Smart-Contract)
   - [Data Flow](https://github.com/lpep64/Blockchain-Ticketing/wiki/Data-Flow)
   - [Features](https://github.com/lpep64/Blockchain-Ticketing/wiki/Features)
-
-- [Deployment](https://github.com/lpep64/Blockchain-Ticketing/wiki/Deployment)
-- [Documentation Ownership](https://github.com/lpep64/Blockchain-Ticketing/wiki/Documentation-Ownership)
 
 # Development Methodologies
 - [Agile](https://github.com/lpep64/Blockchain-Ticketing/wiki/Agile)
