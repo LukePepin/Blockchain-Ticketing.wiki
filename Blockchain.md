@@ -29,7 +29,7 @@ For us to use the Sepolia network in our project we need to accomplish 3 things
 
 Google Cloud offers two ways to deploy nodes, the first of which is a manual way that allows users to easily create nodes on the Google Cloud website. The second is to do it through an API request. We opted for using an API request, this is because when doing it on their website the future clients needs to know a lot of information about blockchain to fill in the required fields for the node parameters. The way we have it set up now all a future clients would need to do is run a script and the node would be created automatically.
 
-The script in question can be found in `backend/blockchain/nodeSetup.js`. The script begins by setting up some imports which I won’t go into detail explaining, but immediately after you will see the line:
+The script in question can be found in [`backend/blockchain/nodeSetup.js`](../backend/blockchain/nodeSetup.js). The script begins by setting up some imports which I won’t go into detail explaining, but immediately after you will see the line:
 
 ```javascript
 const accessToken = execSync('gcloud auth print-access-token').toString().trim();
