@@ -28,7 +28,6 @@ The University of Connecticut (UConn) is a Division I athletic institution, reco
 
 ### Architecture
   - [Technology Decision Matrices](https://github.com/lpep64/Blockchain-Ticketing/wiki/Technology-Decision-Matrices)
-  - [General Architecture and Workflow](https://github.com/lpep64/Blockchain-Ticketing/wiki/General-Architecture-and-Workflow)
   - [Frontend](https://github.com/lpep64/Blockchain-Ticketing/wiki/Frontend)
   - [Backend](https://github.com/lpep64/Blockchain-Ticketing/wiki/Backend)
 
