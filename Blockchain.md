@@ -68,7 +68,7 @@ After this API request is formulated, it is sent to the URL with the access toke
 
 Now that we have our node set up we can deploy a smart contract to the network. Once again we have some options as to how we can go about this, we can either deploy it through a third party like metamask or we can go through the node(s) we have created and deploy it that way. Once again we opted for the option that is a little more complicated, but a lot easier on the future clients, that being deploying through our node.
 
-The code for this can be fround in `backend/blockchain/deployContract.js` and is relatively straightforward. The main thing to highlight is that the user is actually prompted for the API key here. This decision was reluctantly made because the google cloud API doesn’t offer any way to fetch an API key without jumping through a lot of hoops, and hardcoding an API key in code is never a good idea so this was the best option. It is easy for a future client to obtain an API key however, they can very easily find it on the Google Cloud console and either write it down or store it in another secure place as it never changes.
+The code for this can be fround in [`backend/blockchain/deployContract.js`](https://github.com/lpep64/Blockchain-Ticketing/blob/main/backend/blockchain/deployContract.js) and is relatively straightforward. The main thing to highlight is that the user is actually prompted for the API key here. This decision was reluctantly made because the google cloud API doesn’t offer any way to fetch an API key without jumping through a lot of hoops, and hardcoding an API key in code is never a good idea so this was the best option. It is easy for a future client to obtain an API key however, they can very easily find it on the Google Cloud console and either write it down or store it in another secure place as it never changes.
 
 From here a node is connected to through its `web3` endpoint and the connection is verified via this block of code:
 
@@ -86,4 +86,4 @@ From here these are used to send a web3 request to our node to deploy the contra
 
 ## Node Interface ##
 
-The final and most important part of our blockchain code is the interface to interact with the smart contract in other parts of the codebase. This interface can be found in `backend/blockchain/nodeInterface.js`.
+The final and most important part of our blockchain code is the interface to interact with the smart contract in other parts of the codebase. This interface can be found in [`backend/blockchain/nodeInterface.js`](https://github.com/lpep64/Blockchain-Ticketing/blob/main/backend/blockchain/nodeInterface.js).
