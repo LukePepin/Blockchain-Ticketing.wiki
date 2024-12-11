@@ -43,7 +43,7 @@ Welcome to the Blockchain Ticketing System project documentation. This guide wil
 - [Introduction](https://github.com/lpep64/Blockchain-Ticketing/wiki/Introduction): Offers background information and objectives.
 - [Features](https://github.com/lpep64/Blockchain-Ticketing/wiki/Features): Details the key features of the blockchain ticketing system.
 - [Deployment](https://github.com/lpep64/Blockchain-Ticketing/wiki/Deployment): Instructions for deploying the application.
-- [Documentation Ownership](https://github.com/lpep64/Blockchain-Ticketing/wiki/Documentation-Ownership): Information on who maintains the documentation.
+- [Documentation Ownership](https://github.com/lpep64/Blockchain-Ticketing/wiki/Documentation-Ownership): Record of authorship and word counts for the wiki.
 
 ### Architecture
 - [Technology Decision Matrices](https://github.com/lpep64/Blockchain-Ticketing/wiki/Technology-Decision-Matrices): Analysis of technology choices for frontend and backend.
