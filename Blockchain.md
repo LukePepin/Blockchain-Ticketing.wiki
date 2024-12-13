@@ -91,7 +91,11 @@ The final and most important part of our blockchain code is the interface to int
 This is the most complex aspect of the blockchain part of our codebase, so I’ll break it down step by step.
 Much of the code before the ```callWithFailover``` is responsible for setting up parameters to facilitate calling methods on our smart contract. Things like API keys, wallet information for the wallet paying gas for transactions, and getting the endpoints of our node in the cloud. The most important segment in this portion of the code is the following lines
 ```javascript
-
+let web3Nodes = [];
+for(let i = 0; i< nodeCount; i++){
+    const connection = new Web3(new Web3.providers.HttpProvider(`https://${endpoints[i]}?key=${key}`));
+    web3Nodes.push(connection);
+}
 ```
 These lines establish a connection with the node that remains open throughout the whole time the backend of our app is running. This is because these connections are made through Web3 objects that are initiated outside of any function in this file, meaning their lifetime lasts if this file is being referenced by another file that is still active. Since our ```index.js``` file in our backend references this file, these connections are maintained if our backend server is up and running. This greatly improves the speed at which our backend serves API requests since we don’t need to reestablish a connection to the node every time. 
 # Callwithfailover #
