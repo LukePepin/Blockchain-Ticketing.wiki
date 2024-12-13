@@ -125,4 +125,14 @@ We begin here by calling the given method on the smart contract instance we crea
 So, we update the local copy and then using the ```encodeABI()``` and ```estimateGas();``` methods we prepare to update the contract on the blockchain. We then do that by signing the transaction through the ```signTransaction()```method which authorizes that we do indeed want to make this transaction. Finally the transaction is sent through the ``` sendSignedTransaction()```method which pushes our local contract instance to the blockchain and updates the real contract. The blockchain network then verifies this transaction and we are sent a receipt if it all goes through.
 
 ### Blockchain API ###
-[`index.js`](https://github.com/lpep64/Blockchain-Ticketing/blob/main/index.js)
+Finally we need to set up a way for the frontend to use the ```callWithFailOver``` function, which we do through an API in our [`index.js`](https://github.com/lpep64/Blockchain-Ticketing/blob/main/index.js) file. Right now the backend only supports 2 API calls to the blockchain, ``` /api/generate-ticket``` and ``` /api/transfer-ticket```. These API’s are very simple, they assume the API will be called with JSON data containing arguments for the method they are referring to. So, ``` /api/generate-ticket``` expects a netID, a eventID, and a seatInfo field in the request. They then unpack those fields and call the ``` callWithFailOver``` function to complete the request. 
+
+In the front end these requests are made with simple axios post requests. An example can be found in [`vue-app/src/components/ GenerateTicket.vue`]( https://github.com/lpep64/Blockchain-Ticketing/blob/main/vue-app/src/components/GenerateTicket.vue).
+```javascript
+const response = await axios.post('/api/generate-ticket', {
+        netID: netid.value,
+        eventID: eventid.value,
+        seatInfo: seatid.value
+    });
+```
+As you can see calling the API is as simple as sending a post request with some JSON data obtained from environmental variables.
