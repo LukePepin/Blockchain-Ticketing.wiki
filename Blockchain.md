@@ -98,7 +98,7 @@ for(let i = 0; i< nodeCount; i++){
 }
 ```
 These lines establish a connection with the node that remains open throughout the whole time the backend of our app is running. This is because these connections are made through Web3 objects that are initiated outside of any function in this file, meaning their lifetime lasts if this file is being referenced by another file that is still active. Since our ```index.js``` file in our backend references this file, these connections are maintained if our backend server is up and running. This greatly improves the speed at which our backend serves API requests since we don’t need to reestablish a connection to the node every time. 
-# Callwithfailover #
+### Callwithfailover ###
 This function serves the purpose of giving the rest of our codebase the opportunity to interact with our smart contract on the blockchain. You can use this function to call any available method on the smart contract, for example if I want to call the ```generateTicket()``` method defined by the smart contract I’d use:
 ```javascript
 callWithFailover('generateTicket', hashedNetID, eventID, seatInfo);
