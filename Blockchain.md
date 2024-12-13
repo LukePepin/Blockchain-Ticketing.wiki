@@ -87,3 +87,35 @@ From here these are used to send a web3 request to our node to deploy the contra
 ## Node Interface ##
 
 The final and most important part of our blockchain code is the interface to interact with the smart contract in other parts of the codebase. This interface can be found in [`backend/blockchain/nodeInterface.js`](https://github.com/lpep64/Blockchain-Ticketing/blob/main/backend/blockchain/nodeInterface.js).
+
+This is the most complex aspect of the blockchain part of our codebase, so I’ll break it down step by step.
+Much of the code before the ```callWithFailover``` is responsible for setting up parameters to facilitate calling methods on our smart contract. Things like API keys, wallet information for the wallet paying gas for transactions, and getting the endpoints of our node in the cloud. The most important segment in this portion of the code is the following lines
+```javascript
+
+```
+These lines establish a connection with the node that remains open throughout the whole time the backend of our app is running. This is because these connections are made through Web3 objects that are initiated outside of any function in this file, meaning their lifetime lasts if this file is being referenced by another file that is still active. Since our ```index.js``` file in our backend references this file, these connections are maintained if our backend server is up and running. This greatly improves the speed at which our backend serves API requests since we don’t need to reestablish a connection to the node every time. 
+# Callwithfailover #
+This function serves the purpose of giving the rest of our codebase the opportunity to interact with our smart contract on the blockchain. You can use this function to call any available method on the smart contract, for example if I want to call the ```generateTicket()``` method defined by the smart contract I’d use:
+```javascript
+callWithFailover('generateTicket', hashedNetID, eventID, seatInfo);
+```
+The function is designed in a way where it can handle being connected to a variable number of nodes meaning we could scale up to as many blockchain nodes as we want, and this would still work fine. This function is also designed with fail over in mind, which means if it attempts to connect to a node and that node is unresponsive or busy instead of throwing an error it moves on to the next available node. This will be very beneficial during times of high traffic when our nodes become busy handling other transactions. 
+The way the function calls methods on the smart contract is through the following lines of code,
+```javascript
+const result = await ticketContracts[i].methods[methodName](...args).call();
+const tx = ticketContracts[i].methods[methodName](...args).encodeABI();
+const gas = await ticketContracts[i].methods[methodName](...args).estimateGas({ from: senderAccount });
+const gasPrice = await web3Nodes[i].eth.getGasPrice();
+const txData = {
+     from: senderAccount,
+     to: contractAddress,
+     data: tx,
+     gas: gas,
+     gasPrice: gasPrice
+};
+const signedTx = await web3Nodes[i].eth.accounts.signTransaction(txData, accountKey);
+const receipt = await web3Nodes[i].eth.sendSignedTransaction(signedTx.rawTransaction);
+```
+We begin here by calling the given method on the smart contract instance we created earlier in the file; you can think of this instance as a local copy of the smart contract that gets updated whenever the actual smart contract changes. However, when we update this local copy, we need to spend gas to update the actual contract on the blockchain.  
+ 
+So, we update the local copy and then using the ```.encodeABI()``` and ```.estimateGas();``` methods we prepare to update the contract on the blockchain. We then do that by signing the transaction through the ```.signTransaction()```method which authorizes that we do indeed want to make this transaction. Finally the transaction is sent through the ``` sendSignedTransaction()```method which pushes our local contract instance to the blockchain and updates the real contract. The blockchain network then verifies this transaction and we are sent a receipt if it all goes through.
