@@ -1,6 +1,7 @@
-- Matt Foley - 2250 Total Words
+- Matt Foley - 3250 Total Words
   - Technology Decision Matrices (Weighted Backend Technology Decision Matrix) - 750 words
-  - Blockchain (Whole page) - 1500 words
+  - Blockchain (Whole page) - 2500 words
+  - Funding (Paper 2, not included in total word count) 
 
 - Mohamad Hamadi - 3470 Total Words
   - Smart Contracts - 1125 words
