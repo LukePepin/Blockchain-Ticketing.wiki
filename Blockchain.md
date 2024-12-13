@@ -39,7 +39,7 @@ This line is incredibly important and will be used in future code in this sectio
 
 The next important piece of this script is asking the future clients how many nodes they would like to create. Since these are still private nodes they only handle transaction requests coming from our project, meaning the only real reason to increase the node count is if there is reason to believe there will be a high amount of ticket transactions coming through. For our MVP only one node is necessary since very few transactions will be made during testing.
 
-The next important part of this script is the API request itself, structured as follows.
+We then create the API request itself, structured as follows:
 
 ```javascript
 const request_data = {
@@ -70,7 +70,7 @@ Now that we have our node set up we can deploy a smart contract to the network. 
 
 The code for this can be fround in [`backend/blockchain/deployContract.js`](https://github.com/lpep64/Blockchain-Ticketing/blob/main/backend/blockchain/deployContract.js) and is relatively straightforward. The main thing to highlight is that the user is actually prompted for the API key here. This decision was reluctantly made because the google cloud API doesn’t offer any way to fetch an API key without jumping through a lot of hoops, and hardcoding an API key in code is never a good idea so this was the best option. It is easy for a future client to obtain an API key however, they can very easily find it on the Google Cloud console and either write it down or store it in another secure place as it never changes.
 
-From here a node is connected to through its `web3` endpoint and the connection is verified via this block of code:
+Next, a node is connected to through its `web3` endpoint and the connection is verified via this block of code:
 
 ```javascript
 const web3 = new Web3(new Web3.providers.HttpProvider(`https://${endpoint}?key=${key}`));
@@ -80,7 +80,7 @@ web3.eth.net.isListening()
   .catch(e => console.error('Connection failed', e));
 ```
 
-From here the contract is compiled through the `solc JS` extension and the contract’s ABI and bytecode are extracted. These 2 components of the contract are what gets sent to the Ethereum network to describe how the contract works. They are also saved in `contractABI.json` and `contractBytecode.txt` as other the node interface code will need them to operate.
+The contract is then compiled through the `solc JS` extension and the contract’s ABI and bytecode are extracted. These 2 components of the contract are what gets sent to the Ethereum network to describe how the contract works. They are also saved in `contractABI.json` and `contractBytecode.txt` as other the node interface code will need them to operate.
 
 From here these are used to send a web3 request to our node to deploy the contract. It’s worth noting that a Ethereum wallet registered on the Sepolia network is required for this step as that is where gas fees will be taken from. Web3 request then returns the contract’s address which is stored to be used in the node interface.
 
@@ -98,7 +98,7 @@ for(let i = 0; i< nodeCount; i++){
 }
 ```
 These lines establish a connection with the node that remains open throughout the whole time the backend of our app is running. This is because these connections are made through Web3 objects that are initiated outside of any function in this file, meaning their lifetime lasts if this file is being referenced by another file that is still active. Since our ```index.js``` file in our backend references this file, these connections are maintained if our backend server is up and running. This greatly improves the speed at which our backend serves API requests since we don’t need to reestablish a connection to the node every time. 
-### Callwithfailover ###
+### callWithFailOver ###
 This function serves the purpose of giving the rest of our codebase the opportunity to interact with our smart contract on the blockchain. You can use this function to call any available method on the smart contract, for example if I want to call the ```generateTicket()``` method defined by the smart contract I’d use:
 ```javascript
 callWithFailover('generateTicket', hashedNetID, eventID, seatInfo);
