@@ -44,7 +44,7 @@ The Student Controller (`studentController.js`) manages student information life
 2. **Student Information Retrieval:**
    - Fetches student records using unique identifiers
    - Handles scenarios for existing and non-existing records
-   - Implements robust error handling
+   - Implements error handling
 
 3. **Student Record Updates:**
    - Allows modification of student information
@@ -128,7 +128,7 @@ Centralizes system-wide configuration parameters with a focus on security and fl
 
 2. **Security Parameters:**
    - `SECRET_KEY`: Encryption and session management
-   - Implements robust access control mechanisms
+   - Implements access control mechanisms
 
 ### **4.2 Database Connectivity (`db.js`)**
 
