@@ -36,14 +36,3 @@ Express will initialize the application and serve the static files inside the vu
 Axios handles the HTTP request sent to the CAS endpoint API. This is crucial as without it there wouldn't be a request that the CAS server can do anything to. 
 Then Cookie-Parser will parse the cookie in the HTTP request. It essentially sets up the NETID inside of a cookie that is located with the users session. This can also handle the act of re-logging because it will just need to check if the correct cookie is present.
 Finally to logout, the cookie is cleared with the manager.
-
-
-
-
-
-
-* Screenshots or diagrams if applicable.
-* User Stories
-* Examples of how users will interact with the features.
-* Benefits
-* Advantages and improvements offered by the features.
