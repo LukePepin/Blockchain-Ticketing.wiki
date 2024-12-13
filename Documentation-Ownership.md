@@ -12,7 +12,7 @@
 - Makenzie Jones - 4729 total words
   - Technology Decision Matrices (Weighted Frontend Technology Decision Matrix) - 405 words
   - Data Flow - 1333 words
-  - Backend (Controllers, Models, Routes, Configuration and Utility Files) - 659 words
+  - Backend (Controllers, Models, Routes, Configuration and Utility Files) - 632 words
   - Privacy and Confidentiality - 1182 words
   - Agile - 1150 words
 
