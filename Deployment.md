@@ -28,8 +28,9 @@ Before anything, you need to know how to set up your system environment variable
 
 + Create a new path to the root directory where the software lives.
 
+After downloading the prerequisite software and the setup of the system variables, you can host a default domain inside google cloud since that is where our project is hosted.
 
-After downloading the prerequisite software and the setup of the system variables, you can start contributing or run the program.
+It's a rather easy process, even without a custom domain google will still allow you to host your project and access it through its cloud services. It will be in the form of ```https://<project-id>.<region>.r.appspot.com```. First make an account for yourself in the Google Cloud Console. Then create a new project so you would be able to deploy onto it when the time comes. Further steps for google cloud will be shown below.
 
 - Using either VsCode or another text editor, clone the existing public GitHub repository
   - Go to the original GitHub repository and make sure to copy the HTTPS code: https://github.com/lpep64/Blockchain-Ticketing.git.
@@ -45,11 +46,13 @@ After downloading the prerequisite software and the setup of the system variable
   ```
   cd Blockchain-Ticketing
   ```
-  - Install the dependencies and packages inside the root and vue-app directory
+  - Install the dependencies and packages inside the root and vue-app directory. This is also a great time to initialize your Google Cloud instance. It will create a default domain for you on the google cloud since we already have the project id's, region and appspot already configured.
   ```
   npm install
   cd vue-app
   npm install
+  cd ..
+  gcloud init
   ```
 - Build the project for production and starting the project locally for viewing and development
   - Go into the vue-app directory since that is where the app mainframe resides and build the project
