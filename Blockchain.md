@@ -123,3 +123,6 @@ const receipt = await web3Nodes[i].eth.sendSignedTransaction(signedTx.rawTransac
 We begin here by calling the given method on the smart contract instance we created earlier in the file; you can think of this instance as a local copy of the smart contract that gets updated whenever the actual smart contract changes. However, when we update this local copy, we need to spend gas to update the actual contract on the blockchain.  
  
 So, we update the local copy and then using the ```encodeABI()``` and ```estimateGas();``` methods we prepare to update the contract on the blockchain. We then do that by signing the transaction through the ```signTransaction()```method which authorizes that we do indeed want to make this transaction. Finally the transaction is sent through the ``` sendSignedTransaction()```method which pushes our local contract instance to the blockchain and updates the real contract. The blockchain network then verifies this transaction and we are sent a receipt if it all goes through.
+
+### Blockchain API ###
+[`index.js`](https://github.com/lpep64/Blockchain-Ticketing/blob/main/index.js)
