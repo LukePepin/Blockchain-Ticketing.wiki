@@ -8,6 +8,7 @@ The implementation of blockchain technology in ticketing systems offers signific
 
 The TicketingSystem.sol Smart Contract is the backbone of the blockchain-based ticketing solution. Written in Solidity, the contract facilitates the generation, storage, and retrieval of tickets, all secured on the Ethereum blockchain.
 
+
 Key Features
 1. Unique Ticket Generation:
     
@@ -35,9 +36,23 @@ function getTicket(bytes32 hashedNetID) public view returns (uint256) {
 
 This Smart Contract ensures that sensitive information, such as a student’s NetID, is never stored on-chain in plain text. Instead, the hashed NetID acts as a secure and irreversible identifier.
 
+
+
+## Advantages of Blockchain Integration
+
+1. Elimination of the Secondary Market:
+    * By binding ticket ownership to hashed NetIDs, the system prevents unauthorized resale or scalping. Tickets can only be used by the original purchaser, ensuring fair access for students and reducing exploitation in secondary markets.
+2. Transparency:
+    * Every transaction, including ticket generation and ownership changes, is recorded immutably on the blockchain. This transparency allows stakeholders, such as event organizers and university administrators, to audit the system easily.
+3. Security:
+    * The use of cryptographic hashing for NetIDs ensures that sensitive user information is never exposed on-chain. This approach minimizes the risk of fraud and counterfeit tickets.
+4. Decentralization:
+    * By eliminating reliance on a central authority, the system distributes trust across the blockchain network. This not only enhances reliability but also removes potential bottlenecks and single points of failure. 
+
+
 ## Off-Chain Validation and Hashing
 
-To reduce on-chain costs and enhance privacy, the project uses off-chain validation to confirm the authenticity of a student’s NetID. The Python script hash_netid.py performs SHA-256 hashing on validated NetIDs before they interact with the blockchain.
+To maintain privacy and reduce blockchain costs, the system validates NetIDs off-chain before interacting with the blockchain. The Python script hash_netid.py performs SHA-256 hashing on validated NetIDs before they interact with the blockchain.
 
 Key Steps
 
@@ -52,7 +67,6 @@ def hash_netid(netid):
     """Hashes the NetID using SHA-256."""
     return hashlib.sha256(netid.encode()).hexdigest()
 ```
-This approach ensures that no identifiable student data is exposed on-chain, maintaining both security and compliance with data privacy regulations.
 
 ## Testing Framework
 
@@ -134,19 +148,6 @@ brownie run scripts/test_ticketing_system.py --network development
 
 
 This documentation ensures that team members and sponsers can independently validate the system’s functionality.
-
----
-
-### Advantages of Blockchain Integration
-
-1. Elimination of the Secondary Market:
-    * By binding ticket ownership to hashed NetIDs, the system prevents unauthorized resale or scalping. Tickets can only be used by the original purchaser, ensuring fair access for students and reducing exploitation in secondary markets.
-2. Transparency:
-    * Every transaction, including ticket generation and ownership changes, is recorded immutably on the blockchain. This transparency allows stakeholders, such as event organizers and university administrators, to audit the system easily.
-3. Security:
-    * The use of cryptographic hashing for NetIDs ensures that sensitive user information is never exposed on-chain. This approach minimizes the risk of fraud and counterfeit tickets.
-4. Decentralization:
-    * By eliminating reliance on a central authority, the system distributes trust across the blockchain network. This not only enhances reliability but also removes potential bottlenecks and single points of failure. 
 
 ---
 
