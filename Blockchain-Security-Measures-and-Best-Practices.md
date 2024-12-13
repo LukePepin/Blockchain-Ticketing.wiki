@@ -79,6 +79,25 @@ While irreversibility has its advantages, it also poses a significant risk if pr
 These measures help mitigate the risks associated with irreversible transactions and reduce the likelihood of unauthorized access leading to permanent losses.
 
 ---
+# 4. User Education and Awareness
+## Importance of Educating Students and Users
+In a blockchain-based ticketing system, the security of transactions and assets is directly tied to how well students and users understand the system and their responsibilities. Because blockchain transactions are irreversible and private keys are crucial for access, user education plays a vital role in maintaining the integrity and security of the platform.
+
+## Common Threats and Risks
+
+* Phishing Scams:
+Phishing attempts can trick users into revealing their private keys or login credentials. Malicious actors may create fake websites that look identical to the real platform, prompting users to enter sensitive information.
+
+* Private Key Mismanagement:
+Losing or accidentally sharing a private key can result in permanent loss of access to tickets or existing currency in the wallet. Unlike traditional systems, there is no centralized authority that can recover lost keys.
+
+* Malware and Keyloggers:
+Infected devices can compromise private keys and personal data. Using unprotected networks or downloading suspicious software increases the risk of malware attacks.
+
+* Social Engineering Attacks:
+Attackers may pose as trusted entities or friends to deceive users into sharing sensitive information.
+
+---
 # Conclusion
 Ensuring the security of a blockchain-based ticketing system requires a comprehensive approach that addresses private key management, smart contract security, and the inherent irreversibility of blockchain transactions.
 
@@ -88,5 +107,6 @@ Smart contract security must also be prioritized to protect against common vulne
 
 Additionally, the irreversibility of blockchain transactions means that if private keys are leaked or compromised, stolen tickets or funds cannot be recovered. This underscores the importance of secure private key management, real-time monitoring, and access controls to minimize risks.
 
-By integrating these security measures and best practices, the blockchain-based ticketing system can offer a secure, transparent, and reliable solution for managing university event tickets. Maintaining a proactive approach to security ensures that the system remains resilient against evolving threats, fostering user trust and confidence in the platform.
+Equally important is user education and awareness. Educating students and users about potential scams, phishing attempts, and proper private key handling is essential for reducing the risk of human error. By offering workshops, tutorials, and clear warnings, users can be better equipped to engage securely with the system.
 
+By integrating these security measures and best practices, the blockchain-based ticketing system can offer a secure, transparent, and reliable solution for managing university event tickets. Maintaining a proactive approach to security ensures that the system remains resilient against evolving threats, fostering user trust and confidence in the platform.
