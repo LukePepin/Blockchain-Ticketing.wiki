@@ -3,10 +3,11 @@
   - Blockchain (Whole page) - 2400 words
   - Funding (Paper 2, not included in total word count) 
 
-- Mohamad Hamadi - 3470 Total Words
+- Mohamad Hamadi - 4370 Total Words
   - Smart Contracts - 1125 words
   - Commercialization - 1210 words
   - Scrum - 1135 words
+  - Blockchain Security Measures and Best Practices - 900 words
 
 - Makenzie Jones - 4729 total words
   - Technology Decision Matrices (Weighted Frontend Technology Decision Matrix) - 405 words
