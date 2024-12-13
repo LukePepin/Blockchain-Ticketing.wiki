@@ -70,12 +70,3 @@ After downloading the prerequisite software and the setup of the system variable
   ```
   gcloud app deploy
   ```
-
-* Configuration
-* How to configure the project after installation.
-* Running the Project
-* Instructions for running the project.
-* Troubleshooting
-* Common issues and their solutions.
-* Additional Resources
-* Links to further documentation or support.
