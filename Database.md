@@ -21,7 +21,7 @@ try{
 
 This implemention is just the connection from the database to the scripts, and in this case the username is the root server, our computer and the password to access everything, since its locally is just nothing. Not the most secure but this is a type of implementation.
 
-To access this database for example we can run. This example is based on google accounts written in PHP:
+To access this database and alter its content for any process for the user, we can run. This example is based on google accounts written in PHP:
 ```
 function updateUser($pdo, $sub, $name, $givenName, $familyName, $email,$picture){
 
