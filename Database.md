@@ -58,3 +58,6 @@ And finally to access this function you would have to have it in scope of the sc
 ```
 updateUser($pdo, $payload['sub'], $payload['name'], $payload['given_name'], $payload['family_name'], $payload['email'], $payload['picture']);
 ```
+
+# What We Chose
+In my opinion we should choose a SQL database since tickets to users to games are all relating in one way or another and ticket generation is just a list of char's and int's. We can use a different service to display the ticket to user if we for example wanted QR codes that the user would scan. The actual hashvalue of the ticket can be converted to QR codes.
