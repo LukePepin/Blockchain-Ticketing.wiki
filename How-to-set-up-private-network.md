@@ -1,3 +1,4 @@
-* ### Step 1: update everything in the vm ### 
-
-```sudo apt update && sudo apt upgrade -y```
+* ### Step 1: Update Everything in the VM ### 
+```bash 
+sudo apt update && sudo apt upgrade -y
+```
