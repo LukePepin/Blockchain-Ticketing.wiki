@@ -2,6 +2,7 @@
 
 There are many options for what kind of blockchain network we could’ve implemented for this project. Ultimately, we decided to go with Ethereum for a couple of factors, mainly how well established and documented the infostructure for these networks are.Another huge benefit for using Ethereum was its compatibility and support with smart contracts. Other network types do support smart contracts, and some are faster and more efficient, but Ethereum is by far the most developer friendly and the best supported option. Smart contracts are crucial to the structure of our blockchain data storage, so choosing a network type that supports these so well was very important to us. 
 
+
 # Public or Private Network # 
 
 One of the biggest decisions we had to make was whether we were going to go with a public or private network. Initially we were planning on deploying our smart contract to the public Ethereum network as Google’s blockchain node engine fully supports public Ethereum nodes. This would mean we could create our own nodes to have extremely easy access to the Ethereum network making deploying and managing our contract very easy. On paper this seemed like a no brainier as it would allow Google cloud to do most of the heavy lifting for us since none of us have really worked with blockchain technology for us. However, this ease of use would come with a rather large cost coming in the form of gas fees. 
