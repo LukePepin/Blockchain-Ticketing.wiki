@@ -22,5 +22,5 @@ npm install -g ganache
 ```
 ### 5. Run ganache ### 
 ```bash
-nohup ganache -d -p 8545 -h 0.0.0.0 > ganache.log 2>&1 &
+nohup ganache -d -p 8545 -h 0.0.0.0  --account="$ACCOUNT_KEY,10000000000000000000000000" > ganache.log 2>&1 &
 ```
