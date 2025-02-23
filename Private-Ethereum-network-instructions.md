@@ -37,6 +37,10 @@ If any unexpected behavior comes from the network you can view the network logs 
 cat ganache.log
 ```
 (sudo may be required)
-
+### 6. Deploy the Smart Contract ###
+From the root directory of the codebase run 
+``` bash
+node backend/blockchain/deployContract.js
+```
 ## Shutting down the network ##
 When you're done using the network and are ready to shut it down navigate back to the ```VM-instances``` page in the Google Cloud console. Select the check box next to ```eth-network``` from there select the ```stop``` option.
