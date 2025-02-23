@@ -1,5 +1,5 @@
 # Starting with a VM Already made # 
-Unless the ```eth-network``` VM in Google Cloud is shut down unintentionally it should always be in the ```VM-instances``` page in the Google Cloud console. Navigate to the ```VM-instances``` page and select the check box next to ```eth-network``` from there select the ```start/resume``` option. If the VM is already running, it means it is either already in use and the network is currently running or it wasn't shut down properly. 
+Navigate to the ```VM-instances``` page and select the check box next to ```eth-network``` from there select the ```start/resume``` option. If the VM is already running, it means it is either already in use and the network is currently running or it wasn't shut down properly. If for whatever reason the ```eth-network``` VM isn't there navigate to the ```Starting from scratch (no VM or VPC)``` section of this wiki page and follow those instructions. 
 
 Starting the VM may take a few minuets, once it is started under the ```connect``` connect in the table displaying all available VMs select ```ssh```. This will open a new window in your browser opening a bash terminal connected to the VM. Once at this step run the following commands
 ### 1. Update Everything in the VM ### 
@@ -44,3 +44,52 @@ node backend/blockchain/deployContract.js
 ```
 ## Shutting down the network ##
 When you're done using the network and are ready to shut it down navigate back to the ```VM-instances``` page in the Google Cloud console. Select the check box next to ```eth-network``` from there select the ```stop``` option.
+
+# Starting from scratch (no VM or VPC) #
+If you navigate to the ```VM-instances``` and don't see a VM called ```eth-network``` then you will need to create a VM. Follow the following steps to create a VM appropriate for hosting an Ethereum network.
+### 1. Check for a VPC ### 
+Navitage to the ```vpc``` menu in the Google Cloud console. If you see a VPC titled ```blockchain-devnet-vpc``` or something similar you can skip this step. Otherwise, create a bash script file and copy the following contents in it:
+```bash 
+#!/bin/bash
+# This code creates a VPC (virtual private cloud) for our VM to run on. 
+VPC_NAME="blockchain-devnet-vpc"
+SUBNET_NAME="subnet"
+REGION="us-central1"
+SUBNET_RANGE="10.0.0.0/24"
+FIREWALL_RULE="allow-ganache"
+
+echo "Creating VPC: $VPC_NAME..."
+gcloud compute networks create $VPC_NAME \
+    --subnet-mode=custom
+
+echo "Creating subnet: $SUBNET_NAME in $REGION..."
+gcloud compute networks subnets create $SUBNET_NAME \
+    --network=$VPC_NAME \
+    --range=$SUBNET_RANGE \
+    --region=$REGION
+
+echo "Allowing SSH access..."
+gcloud compute firewall-rules create allow-ssh \
+    --network=$VPC_NAME \
+    --allow=tcp:22
+
+echo "Allowing Ganache (port 8545) access..."
+gcloud compute firewall-rules create $FIREWALL_RULE \
+    --network=$VPC_NAME \
+    --allow=tcp:8545 \
+    --source-ranges=0.0.0.0/0 \
+    --description="Allow external access to Ganache"
+
+echo "VPC Setup Complete!"
+```
+This file needs to be executed in a terminal with the Google Cloud SDK installed and set up with a Google account with valid credentials.
+### 2. Create the VM ###
+* Navigate to the VM instances page in the Google Cloud console. Select ```Create Instance```.
+* Under name type ```eth-network```, backend code relies on the VM being titled exactly this.
+* On the left side of the page you will see some tabs, select ```OS and Storage```.
+* Under the ```Operating system and storage``` header you will see a ```change``` button, click it and select ```Ubunto``` then hit ```Select``` at the bottom of the screen.
+* Back to the tabs on the left side of the screen select ```Networking```.
+* Under the ```Network instances``` header you will see a dropdown arrow, click it and change the ```*Network``` field from ```default``` to ```blockchain devent VPC``` this will allow all Ethereum traffic.
+* Finally all the way at the bottom of the screen you will see a ```Create`` button, click it and the VM will begin to initalize, it usually takes a couple minutes for the VM to start up, so give it some time.
+
+Once VM is created you can begin the network, navigate back to the top of this wiki page and follow the instructions under ```Starting with a VM Already made```.
