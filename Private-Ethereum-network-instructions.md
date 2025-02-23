@@ -11,6 +11,7 @@ sudo apt update && sudo apt upgrade -y
 curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
 source ~/.bashrc
 ```
+The second command here is important so the terminal recognizes that NVM is installed 
 ### 3. Install and use the latest version of node.js
 ```bash
 nvm install --lts
@@ -24,4 +25,14 @@ npm install -g ganache
 ```bash
 nohup ganache -d -p 8545 -h 0.0.0.0  --account="$ACCOUNT_KEY,10000000000000000000000000" > ganache.log 2>&1 &
 ```
-In this step ```bash $ACCOUNT_KEY```
+In this step ```$ACCOUNT_KEY``` needs to be replaced with our secret account key. This can be found in the Google Cloud Secret Manager in the Google Cloud console. Upon reaching the secret manager page click on ```eth-private-key```. From there, select the 3 dots in the ```actions``` column and select ```view secret value```. A box will pop up with a value in the form ```0xabc...123```, copy that whole value including the ```0x``` and paste it in for ```$ACCOUNT_KEY``` in the bash command above. This value needs to be kept secure as it is integral to the security of the Ethereum network. It shouldn't change going forward so keeping it in a secure location on your own device is okay. You'll notice that in all backend code this key is hidden and only accessed through the Google Cloud Secret Manager API and any future code should adhere to these practices.
+
+After running the final command the blockchain network is up and running and you can send requests to it using the VM's external IP on port ```8545```.
+
+Currently the network shuts itself down after a couple minuets of the SSH session being closed. This is not intended behavior but for right now just leave the SSH window open in the background while using the network. Hopefully I can get this fixed soon. 
+
+If any unexpected behavior comes from the network you can view the network logs by running:
+```bash 
+cat ganache.log
+```
+(sudo may be required)
