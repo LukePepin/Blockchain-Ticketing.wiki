@@ -6,6 +6,7 @@ Starting the VM may take a few minuets, once it is started under the ```connect`
 ```bash 
 sudo apt update && sudo apt upgrade -y
 ```
+This step may take some time to run
 ### 2. Install NVM ### 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
