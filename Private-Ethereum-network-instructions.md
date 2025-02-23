@@ -2,7 +2,7 @@
 Unless the ```eth-network``` VM in Google Cloud is shut down unintentionally it should always be in the ```VM-instances``` page in the Google Cloud console. Navigate to the ```VM-instances``` page and select ```eth-network``` from there select the ```start/resume``` option. If the VM is already running, it means it is either already in use and the network is currently running or it wasn't shut down properly. 
 
 Starting the VM may take a few minuets, once it is started under the ```connect``` connect in the table displaying all available VMs select ```ssh```. This will open a new window in your browser opening a bash terminal connected to the VM. Once at this step run the following commands
-1. ### Step 1: Update Everything in the VM ### 
+### 1. Update Everything in the VM ### 
 ```bash 
 sudo apt update && sudo apt upgrade -y
 ```
