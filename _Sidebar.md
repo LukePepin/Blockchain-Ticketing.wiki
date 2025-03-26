@@ -16,6 +16,7 @@
   - [Smart Contracts](https://github.com/lpep64/Blockchain-Ticketing/wiki/Smart-Contract)
   - [Data Flow](https://github.com/lpep64/Blockchain-Ticketing/wiki/Data-Flow)
   - [Database](https://github.com/lpep64/Blockchain-Ticketing/wiki/Database)
+  - [Db Setup](https://github.com/lpep64/Blockchain-Ticketing/wiki/DbSetup
 
 ## Development Methodologies
 - [Agile](https://github.com/lpep64/Blockchain-Ticketing/wiki/Agile)
