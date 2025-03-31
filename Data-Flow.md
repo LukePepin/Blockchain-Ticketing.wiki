@@ -13,7 +13,7 @@ flowchart TB
 
     subgraph Processing ["Application Layer"]
         Auth["Authentication Service (with Duo Mobile)
-        - Verifies UConn Credentials (netID and password)
+        - Verifies UConn Credentials (NetID and Password)
         - Checks Student Status
         - Session Management"]
         
@@ -26,33 +26,27 @@ flowchart TB
 
     subgraph BlockchainStorage ["Blockchain Storage"]
         SmartContract["Smart Contract Data
-        - Hashed NetID (public information; maps to back end)
+        - Hashed NetID
         - Ticket ID
         - Event ID
         - Seating Information"]
     end
 
     subgraph Database ["Off-Chain Database"]
-        StudentData["Student Information (all hashed)
-        - NetID (maps to blockchain)
-        - Full Name
-        - PeopleSoft ID
-        - UConn Email
-        - Student Status"]
+        Users["Users Table
+        - NetID (PK)
+        - Privilege Level"]
         
-        EventData["Event Information (all hashed)
-        - Event ID
+        Events["Events Table
+        - Event ID (PK)
         - Event Name
-        - Date/Time
-        - Venue
-        - Total Tickets
-        - Available Tickets"]
+        - Event Date
+        - Total Tickets"]
     end
 
     %% Student flows
-    Student -->|"(1) Login with 
-    NetID + Password"| Auth
-    Auth -->|"(2) Verify credentials"| StudentData
+    Student -->|"(1) Login with NetID + Password"| Auth
+    Auth -->|"(2) Verify credentials"| Users
     Student -->|"(3) Request ticket for event"| TicketService
     
     %% Ticket processing
@@ -60,21 +54,21 @@ flowchart TB
     - Hashed ID
     - Ticket details"| SmartContract
     
-    TicketService -->|"(5) Store personal data:
-    - Transaction details
-    - Student info"| StudentData
+    TicketService -->|"(5) Store transaction data:
+    - Ticket Request
+    - NetID Reference"| Users
     
     %% Event data flow
-    AdminUI -->|"Create/manage events"| EventData
-    TicketService -->|"Check ticket availability"| EventData
+    AdminUI -->|"Create/manage events"| Events
+    TicketService -->|"Check ticket availability"| Events
     
     %% Verification flow
     Student -->|"(6) Present ticket"| TicketService
     TicketService -->|"(7) Verify student identity"| SmartContract
-    TicketService -->|"(8) Confirm student status"| StudentData
-
+    TicketService -->|"(8) Confirm event details"| Events
+    
     classDef storage fill:#f9f,stroke:#333
-    class SmartContract,StudentData,EventData storage
+    class SmartContract,Users,Events storage
 ```
 
 # Analysis of the Data Flow in the Blockchain-Based Ticketing System
