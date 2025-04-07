@@ -174,7 +174,7 @@ On the day of the event, students present their tickets for validation. The proc
 **Purpose:** This validation process prevents fraudulent or unauthorized ticket use, ensuring that only eligible students gain access.
 
 
-### **Data Flow for Secure Transactions**
+### **5. Data Flow for Secure Transactions**
 
 The system's data flow incorporates security measures at every stage. Key security features include:
 
