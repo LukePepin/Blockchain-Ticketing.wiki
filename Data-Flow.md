@@ -41,7 +41,10 @@ flowchart TB
         - Event ID (PK)
         - Event Name
         - Event Date
-        - Total Tickets"]
+        - Total Tickets
+        - Event Location
+        - Tickets Open Date
+"]
     end
 
     %% Student flows
@@ -132,7 +135,8 @@ Once logged in, the student can request tickets for a desired event. The steps a
    - This data is stored immutably on the blockchain.
 
 5. **Database Updates:**  
-   - Personal details like the student’s hashed NetID and the transaction record are stored in the off-chain Student Information database.
+   - Personal details like the student’s hashed NetID and the transaction record are stored in the off-chain Student Information database upon first login.
+   - When a ticket is claimed, the total tickets available for the event is decremented by one in the database and vice versa when a ticket is unclaimed.
 
 **Purpose:** This data flow ensures that ticket allocation is transparent, secure, and fair. The integration of blockchain prevents ticket duplication and unauthorized modifications.
 
