@@ -35,7 +35,8 @@ flowchart TB
     subgraph Database ["Off-Chain Database"]
         Users["Users Table
         - NetID (PK)
-        - Privilege Level"]
+        - Privilege Level
+        - Point Total"]
         
         Events["Events Table
         - Event ID (PK)
@@ -137,6 +138,7 @@ Once logged in, the student can request tickets for a desired event. The steps a
 5. **Database Updates:**  
    - Personal details like the student’s hashed NetID and the transaction record are stored in the off-chain Student Information database upon first login.
    - When a ticket is claimed, the total tickets available for the event is decremented by one in the database and vice versa when a ticket is unclaimed.
+   - When a ticket is claimed and validated, a student's point total is increased. When one is claimed, not unclaimed, and not validated, their point total is decreased.
 
 **Purpose:** This data flow ensures that ticket allocation is transparent, secure, and fair. The integration of blockchain prevents ticket duplication and unauthorized modifications.
 
