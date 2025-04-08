@@ -174,7 +174,13 @@ npm run startdatabase
 <p><code inline="">claimTicket(eventID)</code>: Claims a ticket by sending a <code inline="">POST</code> request to <code inline="">/claimticket</code>.</p>
 </li>
 <li>
+<p><code inline="">validateEvent()</code>: Validates event input before allowing event creation.</p>
+</li>
+<li>
 <p><code inline="">addEvent()</code>: Sends a <code inline="">POST</code> request to <code inline="">/addevent</code> to add a new event.</p>
+</li>
+<li>
+<p><code inline="">toggleSport(sport)</code>: Enables filtering by sports categories.</p>
 </li>
 <li>
 <p>Displays ticket opening times and total ticket availability for each event.</p>
