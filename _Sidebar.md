@@ -8,15 +8,15 @@
 ## Architecture
   - [Technology Decision Matrices](https://github.com/lpep64/Blockchain-Ticketing/wiki/Technology-Decision-Matrices)
   - [Frontend](https://github.com/lpep64/Blockchain-Ticketing/wiki/Frontend)
-  - [Backend](https://github.com/lpep64/Blockchain-Ticketing/wiki/MySQL)
+  - [MySQL](https://github.com/lpep64/Blockchain-Ticketing/wiki/MySQL)
+  - [Database Setup](https://github.com/lpep64/Blockchain-Ticketing/wiki/DbSetup)
+  - [Database](https://github.com/lpep64/Blockchain-Ticketing/wiki/Database)
 
 ## Important Aspects
   - [Authentication](https://github.com/lpep64/Blockchain-Ticketing/wiki/Authentication)
+  - [Data Flow](https://github.com/lpep64/Blockchain-Ticketing/wiki/Data-Flow)
   - [Blockchain](https://github.com/lpep64/Blockchain-Ticketing/wiki/Blockchain)
   - [Smart Contracts](https://github.com/lpep64/Blockchain-Ticketing/wiki/Smart-Contract)
-  - [Data Flow](https://github.com/lpep64/Blockchain-Ticketing/wiki/Data-Flow)
-  - [Db Setup](https://github.com/lpep64/Blockchain-Ticketing/wiki/DbSetup)
-  - [Database](https://github.com/lpep64/Blockchain-Ticketing/wiki/Database)
 
 ## Development Methodologies
 - [Agile](https://github.com/lpep64/Blockchain-Ticketing/wiki/Agile)
