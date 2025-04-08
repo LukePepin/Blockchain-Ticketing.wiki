@@ -1,12 +1,10 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>Absolutely — thanks for clarifying!<br>
-Here’s a much <strong>more detailed</strong> (and <strong>text-only</strong>) version of your <strong>GitHub Wiki page</strong>, around 700 words like you asked — full of proper explanations.</p>
 <hr>
-<h1>📚 Ticketing System: Backend and Frontend Documentation</h1>
+<h1>Ticketing System: Backend and Frontend Documentation</h1>
 <p>This documentation provides a complete guide to the backend and frontend structure of the Ticketing System project. It explains the server setup, database interactions, blockchain communication, and user interface behavior.</p>
 <hr>
-<h2>⚙️ Server Overview</h2>
+<h2>Server Overview</h2>
 <p>The backend server is built with <strong>Node.js</strong> and <strong>Express.js</strong>, handling HTTP requests related to events, tickets, and users. It communicates with two main external systems:</p>
 <ul>
 <li>
@@ -25,7 +23,7 @@ node backendserver.js
 </code></pre>
 <p>Environment variables like <code inline="">DB_HOST</code>, <code inline="">DB_USER</code>, <code inline="">DB_PASSWORD</code>, and <code inline="">DB_NAME</code> must be set in a <code inline="">.env</code> file.</p>
 <hr>
-<h2>🗺️ API Endpoints</h2>
+<h2>API Endpoints</h2>
 <p>Each API route on the server corresponds to a specific functionality:</p>
 <hr>
 <h3>1. <strong>Add an Event</strong></h3>
@@ -155,7 +153,7 @@ node backendserver.js
 </ul>
 <p>This promotes accountability by rewarding attendance and penalizing no-shows.</p>
 <hr>
-<h2>🔐 Important Backend Functions</h2>
+<h2>Important Backend Functions</h2>
 <ul>
 <li>
 <p><code inline="">toBytes16(str)</code>: Helper function to convert a string (like a seat designation) into a 16-byte array, needed for blockchain storage formats.</p>
@@ -168,7 +166,7 @@ node backendserver.js
 </li>
 </ul>
 <hr>
-<h2>🖥️ Frontend Overview (Vue.js)</h2>
+<h2>Frontend Overview (Vue.js)</h2>
 <p>The frontend consists of Vue 3 components that interact with the backend APIs. It primarily includes:</p>
 <hr>
 <h3><code inline="">events.vue</code></h3>
@@ -228,7 +226,7 @@ node backendserver.js
 </li>
 </ul>
 <hr>
-<h2>🔒 Security</h2>
+<h2>Security</h2>
 <ul>
 <li>
 <p><strong>NetIDs are hashed</strong> before interacting with the blockchain to protect user identities.</p>
@@ -241,7 +239,7 @@ node backendserver.js
 </li>
 </ul>
 <hr>
-<h2>🗃️ System Dependencies</h2>
+<h2>System Dependencies</h2>
 
 Package | Purpose
 -- | --
@@ -255,7 +253,7 @@ axios | HTTP client for frontend-backend communication
 
 
 <hr>
-<h2>📄 Conclusion</h2>
+<h2>Conclusion</h2>
 <p>This system offers an efficient, blockchain-backed way to handle event ticketing. It integrates:</p>
 <ul>
 <li>
