@@ -9,7 +9,7 @@
   - [Technology Decision Matrices](https://github.com/lpep64/Blockchain-Ticketing/wiki/Technology-Decision-Matrices)
   - [Frontend](https://github.com/lpep64/Blockchain-Ticketing/wiki/Frontend)
   - [MySQL](https://github.com/lpep64/Blockchain-Ticketing/wiki/MySQL)
-  - [Database Setup](https://github.com/lpep64/Blockchain-Ticketing/wiki/DbSetup)
+  - [Database Setup](https://github.com/lpep64/Blockchain-Ticketing/wiki/Database-Setup)
   - [Database Functionality](https://github.com/lpep64/Blockchain-Ticketing/wiki/Database-Functionality)
 
 ## Important Aspects
