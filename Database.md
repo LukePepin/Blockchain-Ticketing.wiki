@@ -163,66 +163,70 @@ npm run startdatabase
 </li>
 </ul>
 <hr>
-<h2>Frontend Overview (Vue.js)</h2>
-<p>The frontend consists of Vue 3 components that interact with the backend APIs. It primarily includes:</p>
-<hr>
-<h3><code inline="">events.vue</code></h3>
-<ul>
-<li>
-<p>Displays a list of <strong>upcoming events</strong>.</p>
-</li>
-<li>
-<p>Filters events by <strong>sport</strong> (e.g., Basketball, Football, Hockey, Soccer).</p>
-</li>
-<li>
-<p>Lets users <strong>claim tickets</strong>.</p>
-</li>
-<li>
-<p>Provides an <strong>admin popup</strong> for adding new events.</p>
-</li>
-</ul>
-<p><strong>Important Features:</strong></p>
-<ul>
-<li>
-<p><code inline="">fetchEvents()</code>: Loads all events from <code inline="">/api/getEvents</code>.</p>
-</li>
-<li>
-<p><code inline="">claimTicket(eventID)</code>: Claims a ticket by calling <code inline="">/claimticket</code>.</p>
-</li>
-<li>
-<p><code inline="">addEvent()</code>: Admins can add new events with full validation (e.g., no past dates allowed).</p>
-</li>
-</ul>
-<p>The events are filtered and sorted by their ticket open times.</p>
-<hr>
-<h3><code inline="">wallet.vue</code></h3>
-<p>(Not provided, but based on system behavior.)</p>
-<ul>
-<li>
-<p>Shows all tickets currently owned by the user.</p>
-</li>
-<li>
-<p>Displays QR codes for event entry.</p>
-</li>
-<li>
-<p>Only non-validated (unused) tickets are shown.</p>
-</li>
-</ul>
-<hr>
-<h3><code inline="">verify.vue</code></h3>
-<p>(Not provided, but based on system behavior.)</p>
-<ul>
-<li>
-<p>Used by event administrators.</p>
-</li>
-<li>
-<p>Scans QR codes.</p>
-</li>
-<li>
-<p>Calls <code inline="">/verifyticket</code> to validate tickets and reward users with points.</p>
-</li>
-</ul>
-<hr>
+Got it — here’s the **updated and complete** wiki section with **important features** for both **wallet.vue** and **verify.vue**:
+
+---
+
+# 🖥️ Frontend Overview (Vue.js)
+
+The frontend consists of Vue 3 components that provide users and admins with ticket-related functionality, tightly integrated with the backend API.
+
+---
+
+### `events.vue`
+
+- Displays a **list of upcoming events** dynamically fetched from the server.
+- **Filters** events by sports category (e.g., Basketball, Hockey, Soccer).
+- **Allows users to claim tickets** when available.
+- **Admin feature**: Displays a popup form to **add new events**.
+
+**Important Features:**
+
+- `fetchEvents()`: Sends a `GET` request to `/api/getEvents` to fetch all available events.
+- `claimTicket(eventID)`: Sends a `POST` request to `/claimticket` with the event ID and user's NetID to claim a ticket.
+- `validateEvent()`: Ensures that event details are correctly filled out before submission.
+- `addEvent()`: Sends a `POST` request to `/addevent` to create a new event and reloads the page.
+- `toggleSport(sport)`: Handles sport category filtering.
+- Displays the **open ticket date** and the **total available tickets** for each event.
+
+---
+
+### `wallet.vue`
+
+Displays all **unvalidated tickets** that a user owns and provides the ability to **unclaim** a ticket if the user decides not to attend the event anymore.
+
+**Important Features:**
+
+- `fetchTickets()`: 
+  - Retrieves the current user's NetID from `/api/getNetID`.
+  - Fetches all the user's tickets by sending a `GET` request to `/getWallet`.
+  - Tickets are displayed with event name, date, and a **QR code** generated dynamically.
+- `unclaimTicket(eventID)`:
+  - Sends a `POST` request to `/unclaimticket` with the event ID and NetID to unclaim a ticket.
+  - After unclaiming, the ticket count for the event is incremented back on the server.
+- **QR Code Download**:
+  - Users can download the QR code for any ticket by clicking on the QR image.
+- Tickets are displayed neatly, sorted by event date, and color-coded using consistent styling.
+
+---
+
+### `verify.vue`
+
+This page is primarily for **event staff**. It allows scanning of ticket QR codes or manual input to **verify** that a user has attended an event.
+
+**Important Features:**
+
+- `handleSubmit(event)`:
+  - Reads the user-provided ticket QR code text input (expected format: `eventID$$$hashedNetID`).
+  - Fetches the current admin/staff NetID.
+  - Sends a `POST` request to `/verifyticket` to mark the ticket as **validated** and add **1 point** to the user's total.
+- **Text Input and File Upload**:
+  - Although the main method is text input, there is also a file upload field available (file functionality is not yet implemented).
+- `closePopup()`:
+  - Closes the success popup once the ticket is verified.
+- **Popup Feedback**:
+  - After successful ticket verification, a popup informs the staff that the operation was completed successfully.
+- Clear error handling: If the ticket input is invalid or the ticket verification fails, a helpful alert is shown to the user.
 <h2>Security</h2>
 <ul>
 <li>
