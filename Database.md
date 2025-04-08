@@ -1,10 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>Got it — you want it <strong>Markdown</strong>-formatted consistently using <code inline="">#</code>, <code inline="">##</code>, <code inline="">###</code>, and <strong>NOT HTML</strong>.</p>
-<p>Here’s your <strong>fully converted and cleaned-up version</strong>:</p>
-<hr>
-<h1>Blockchain Ticketing System Documentation</h1>
-<p>This documentation provides a complete guide to the backend and frontend structure of the Blockchain Ticketing project. It explains the server setup, database interactions, blockchain communication, and user interface behavior.</p>
+<p>This documentation provides a complete guide to the backend and frontend structure of the Blockchain Ticketing project. It explains the server setup, database interactions, blockchain communication, and relevant user interface behavior.</p>
 <hr>
 <h2>Server Overview</h2>
 <p>The backend server is built with <strong>Node.js</strong> and <strong>Express.js</strong>, handling HTTP requests related to events, tickets, and users. It communicates with two main external systems:</p>
