@@ -18,7 +18,7 @@
 <pre><code class="language-bash">npm install
 npm run startdatabase
 </code></pre>
-<p>Environment variables like <code inline="">DB_HOST</code>, <code inline="">DB_USER</code>, <code inline="">DB_PASSWORD</code>, and <code inline="">DB_NAME</code> must be set in a <code inline="">.env</code> file.</p>
+<p>Environment variables like <code inline="">DB_HOST</code>, <code inline="">DB_USER</code>, <code inline="">DB_PASSWORD</code>, and <code inline="">DB_NAME</code> are set in a <code inline="">.env</code> file.</p>
 <hr>
 <h2>API Endpoints</h2>
 <p>Each API route on the server corresponds to a specific functionality:</p>
