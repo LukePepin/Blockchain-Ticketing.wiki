@@ -119,7 +119,7 @@ npm run startdatabase
 <p><code inline="">netID</code></p>
 </li>
 </ul>
-<p>It deletes the ticket from the blockchain and increments the total available tickets in the database.</p>
+<p>It deletes the ticket from the blockchain and increments the total available tickets in the events table of the database.</p>
 <hr>
 <h3>6. <strong>Verify a Ticket</strong></h3>
 <p><strong>Endpoint</strong>: <code inline="">POST /verifyticket</code></p>
