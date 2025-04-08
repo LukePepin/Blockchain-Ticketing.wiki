@@ -87,7 +87,7 @@ npm run startdatabase
 <p>Stores the ticket on the blockchain smart contract.</p>
 </li>
 <li>
-<p>Decreases the <code inline="">totalTickets</code> count in the events table of the database.</p>
+<p>Decreases the <code inline="">totalTickets</code> count in the <code inline="">events</code> table of the database.</p>
 </li>
 </ul>
 <p>Duplicate ticket claims are rejected.</p>
@@ -119,7 +119,7 @@ npm run startdatabase
 <p><code inline="">netID</code></p>
 </li>
 </ul>
-<p>It deletes the ticket from the blockchain and increments the total available tickets in the events table of the database.</p>
+<p>It deletes the ticket from the blockchain and increments the total available tickets in the <code inline="">events</code> table of the database.</p>
 <hr>
 <h3>6. <strong>Verify a Ticket</strong></h3>
 <p><strong>Endpoint</strong>: <code inline="">POST /verifyticket</code></p>
