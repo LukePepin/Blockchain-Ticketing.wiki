@@ -1,7 +1,7 @@
 <html>
 <body>
 <hr>
-<p>This documentation provides a complete guide to the backend and frontend structure of the Ticketing System project. It explains the server setup, database interactions, blockchain communication, and user interface behavior.</p>
+<p>This documentation provides a complete guide to the backend and structure of the Blockchain Ticketing project. It explains the server setup, database interactions, blockchain communication, and user interface behavior based on each of those.</p>
 <hr>
 <h2>Server Overview</h2>
 <p>The backend server is built with <strong>Node.js</strong> and <strong>Express.js</strong>, handling HTTP requests related to events, tickets, and users. It communicates with two main external systems:</p>
