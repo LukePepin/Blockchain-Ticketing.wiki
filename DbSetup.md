@@ -43,6 +43,7 @@ This code here in the sql session
 CREATE TABLE Users(
     netId VARCHAR(255) PRIMARY KEY,
     privilege INT
+    pointTotal INT
 );
 
 
@@ -51,20 +52,9 @@ CREATE TABLE Events (
     eventId INT PRIMARY KEY AUTO_INCREMENT,
     eventName VARCHAR(255),
     eventDate DATETIME,
-    totalTickets INT -- the cap/limit for tickets per event.
-);
-
-
--- @block
-CREATE TABLE Tickets (
-    ticketId VARCHAR(255) PRIMARY KEY,
-    eventId INT,
-    ownerNetId VARCHAR(255), -- this is the foreign key to the table Users.netId
-    qrCode VARCHAR(255),     -- ideal is to be generated when claimed and then if needed refresh
-    isRedeemed BOOLEAN DEFAULT FALSE,
-    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (eventId) REFERENCES Events(eventId),
-    FOREIGN KEY (ownerNetId) REFERENCES Users(netId)
+    totalTickets INT, -- the cap/limit for tickets per event.
+    eventLocation VARCHAR(255),
+    ticketsOpen DATETIME -- the date the tickets are first available to claim
 );
 
 
@@ -77,7 +67,7 @@ SHOW TABLES;
 
 
 
-In backend\backendServer.js add the bottom for claiming tickets. User on 8080 will request localhost:9090/api/claimTicket once they claim a ticket, so the script on the user end will request this to the 9090 port. We send the netId of the user and eventID of the event which I believe someone put into the ticket generation already. NetId and EventID can be claimed using DOM, netid also is put into cookies so can get there too.
+In backend\backendServer.js add the bottom for claiming tickets. User on 8082 will request localhost:9090/api/claimTicket once they claim a ticket, so the script on the user end will request this to the 9090 port. We send the netId of the user and eventID of the event which I believe someone put into the ticket generation already. NetId and EventID can be claimed using DOM, netid also is put into cookies so can get there too.
 ```
 app.post('/api/claimTicket', express.json(), async (req, res) => {
   const { netID, eventID } = req.body;
