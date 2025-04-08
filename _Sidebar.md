@@ -10,7 +10,7 @@
   - [Frontend](https://github.com/lpep64/Blockchain-Ticketing/wiki/Frontend)
   - [MySQL](https://github.com/lpep64/Blockchain-Ticketing/wiki/MySQL)
   - [Database Setup](https://github.com/lpep64/Blockchain-Ticketing/wiki/DbSetup)
-  - [Database](https://github.com/lpep64/Blockchain-Ticketing/wiki/Database)
+  - [Database Functionality](https://github.com/lpep64/Blockchain-Ticketing/wiki/Database)
 
 ## Important Aspects
   - [Authentication](https://github.com/lpep64/Blockchain-Ticketing/wiki/Authentication)
