@@ -66,7 +66,7 @@ npm run startdatabase
 <p>Number of total tickets</p>
 </li>
 <li>
-<p>When ticket sales open</p>
+<p>When ticket claiming opens</p>
 </li>
 </ul>
 <hr>
