@@ -1,7 +1,6 @@
 <html>
 <body>
 <hr>
-<h1>Ticketing System: Backend and Frontend Documentation</h1>
 <p>This documentation provides a complete guide to the backend and frontend structure of the Ticketing System project. It explains the server setup, database interactions, blockchain communication, and user interface behavior.</p>
 <hr>
 <h2>Server Overview</h2>
