@@ -87,7 +87,7 @@ npm run startdatabase
 <p>Stores the ticket on the blockchain smart contract.</p>
 </li>
 <li>
-<p>Decreases the <code inline="">totalTickets</code> count in the database.</p>
+<p>Decreases the <code inline="">totalTickets</code> count in the events table of the database.</p>
 </li>
 </ul>
 <p>Duplicate ticket claims are rejected.</p>
