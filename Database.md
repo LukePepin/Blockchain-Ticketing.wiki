@@ -16,9 +16,7 @@
 <p>The server listens on <code inline="">localhost:3001</code> and allows frontend connections from <code inline="">localhost:8082</code> via <strong>CORS</strong> settings.</p>
 <p>To run the backend, ensure the following:</p>
 <pre><code class="language-bash">npm install
-npm run dev
-# or
-node backendserver.js
+npm run startdatabase
 </code></pre>
 <p>Environment variables like <code inline="">DB_HOST</code>, <code inline="">DB_USER</code>, <code inline="">DB_PASSWORD</code>, and <code inline="">DB_NAME</code> must be set in a <code inline="">.env</code> file.</p>
 <hr>
