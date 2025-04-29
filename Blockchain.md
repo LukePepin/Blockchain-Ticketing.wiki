@@ -48,12 +48,10 @@ After this command is ran and the rest of the [Ganache network setup instruction
 
 ## Deploying the smart contract ##
 
-Now that we have our node set up we can deploy a smart contract to the network. Once again we have some options as to how we can go about this, we can either deploy it through a third party like metamask or we can go through the node(s) we have created and deploy it that way. Once again we opted for the option that is a little more complicated, but a lot easier on future clients, that being deploying through our node.
-
-The code for this can be found in [`backend/blockchain/deployContract.js`](https://github.com/lpep64/Blockchain-Ticketing/blob/main/backend/blockchain/deployContract.js) and is relatively straightforward. First a node is connected to through its `web3` endpoint and the connection is verified via this block of code:
+Now that we have our Ganache network set up we can deploy a smart contract to it. The code for this can be found in [`backend/blockchain/deployContract.js`](https://github.com/lpep64/Blockchain-Ticketing/blob/main/backend/blockchain/deployContract.js) and is relatively straightforward. First the network connected to through its IP address and a  `Web3` endpoint is created. `Web3` is a library that supports blockchain based network traffic, allowing us to send blockchain based requests through NodeJS code. Using `Web3` here allows for very easy interaction with the network on the backend. Here is how that endpoint is created and connection to the network is established:
 
 ```javascript
-const web3 = new Web3(new Web3.providers.HttpProvider(`https://${endpoint}?key=${key}`));
+const web3 = new Web3(`http://${networkIP}:8545`)
 
 web3.eth.net.isListening()
   .then(() => console.log('Connected to Ethereum node'))
@@ -62,7 +60,31 @@ web3.eth.net.isListening()
 
 The contract is then compiled through the `solc JS` extension and the contract’s ABI and bytecode are extracted. These 2 components of the contract are what gets sent to the Ethereum network to describe how the contract works. They are also saved in `contractABI.json` and `contractBytecode.txt` as other the node interface code will need them to operate.
 
-From here these are used to send a web3 request to our node to deploy the contract. It’s worth noting that a Ethereum wallet registered on the Sepolia network is required for this step as that is where gas fees will be taken from. The web3 request then returns the contract’s address which is stored to be used in the node interface.
+From here these are used to send a `Web3` request to our node to deploy the contract through the following code:
+```javascript
+async function deployContract() {
+    const deployTx = contract.deploy({
+      data: bytecode,
+    });
+  
+    const gas = await deployTx.estimateGas({ from: account });
+    const gasPrice = await web3.eth.getGasPrice();
+  
+    const tx = {
+      from: account,
+      to: null,
+      data: deployTx.encodeABI(),
+      gas,
+      gasPrice,
+    };
+
+    const signedTx = await web3.eth.accounts.signTransaction(tx, accountKey);
+    const receipt = await web3.eth.sendSignedTransaction(signedTx.rawTransaction);
+    console.log('Contract deployed at address:', receipt.contractAddress);
+    address = receipt.contractAddress
+}
+```
+This function generates a transaction where the contract is deployed to the network. It then asks the account on the Ganache network to sign that transaction, signaling that it will pay the gas fees associated with this transaction. Finally that signed transaction is sent to the network, updating the state of the blockchain and deploying the contract.
 
 ## Node Interface ##
 
