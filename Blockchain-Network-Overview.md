@@ -104,7 +104,8 @@ This function serves the purpose of giving the rest of our codebase the opportun
 ```javascript
 callWithFailover('generateTicket', hashedNetID, eventID, seatInfo);
 ```
-The function is designed in a way where it can handle being connected to a variable number of nodes meaning we could scale up to as many blockchain nodes as we want, and this would still work fine. This function is also designed with fail over in mind, which means if it attempts to connect to a node and that node is unresponsive or busy instead of throwing an error it moves on to the next available node. This will be very beneficial during times of high traffic when our nodes become busy handling other transactions. 
+The function is designed in a way where it can handle being connected to a variable number of network IP addresses running on a blockchain network and this would still work the same. This means that if we were to implement a full private network we could connect to multiple nodes on that network at once. This function is also designed with fail over in mind, which means if it attempts to connect to a node and that node is unresponsive or busy instead of throwing an error it moves on to the next available node. This will be very beneficial during times of high traffic when nodes become busy handling other transactions. 
+
 The way the function calls methods on the smart contract is through the following lines of code,
 ```javascript
 const result = await ticketContracts[i].methods[methodName](...args).call();
