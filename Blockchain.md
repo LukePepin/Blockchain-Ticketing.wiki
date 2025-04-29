@@ -90,8 +90,7 @@ This function generates a transaction where the contract is deployed to the netw
 
 The final and most important part of our blockchain code is the interface to interact with the smart contract in other parts of the codebase. This interface can be found in [`backend/blockchain/nodeInterface.js`](https://github.com/lpep64/Blockchain-Ticketing/blob/main/backend/blockchain/nodeInterface.js).
 
-This is the most complex aspect of the blockchain part of our codebase, so I’ll break it down step by step.
-Much of the code before the ```callWithFailover``` is responsible for setting up parameters to facilitate calling methods on our smart contract. Things like API keys, wallet information for paying gas for transactions, and getting the endpoints of our node in the cloud. The most important segment in this portion of the code is the following lines
+Much of the code before the ```callWithFailover``` function is responsible for setting up parameters to facilitate calling methods on our smart contract. Things like API keys, wallet information for paying gas for transactions, and getting the endpoints of our network in the Cloud. The most important segment in this portion of the code is the following lines
 ```javascript
 let web3Nodes = [];
 for(let i = 0; i< nodeCount; i++){
@@ -99,7 +98,7 @@ for(let i = 0; i< nodeCount; i++){
     web3Nodes.push(connection);
 }
 ```
-These lines establish a connection with the node that remains open throughout the whole time the backend of our app is running. This is because these connections are made through Web3 objects that are initiated outside of any function in this file, meaning the exists a long as this file is being referenced by another file that is still active. Since our ```index.js``` file in our backend references this file, these connections are maintained if our backend server is up and running. This greatly improves the speed at which our backend serves API requests since we don’t need to reestablish a connection to the node every time. 
+These lines establish a connection with the network that remains open throughout the whole time the backend of our app is running. This is because these connections are made through Web3 objects that are initiated outside of any function in this file, meaning the exists a long as this file is being referenced by another file that is still active. Since our ```index.js``` file in our backend references this file, these connections are maintained if our backend server is up and running. This greatly improves the speed at which our backend serves API requests since we don’t need to reestablish a connection to the node every time. 
 ### callWithFailOver ###
 This function serves the purpose of giving the rest of our codebase the opportunity to interact with our smart contract on the blockchain. You can use this function to call any available method on the smart contract, for example if I want to call the ```generateTicket()``` method defined by the smart contract I’d use:
 ```javascript
@@ -125,16 +124,3 @@ const receipt = await web3Nodes[i].eth.sendSignedTransaction(signedTx.rawTransac
 We begin here by calling the given method on the smart contract instance we created earlier in the file. You can think of this instance as a local copy of the smart contract that gets updated whenever the actual smart contract changes. However, when we update this local copy, we need to spend gas to update the actual contract on the blockchain.  
  
 So, we update the local copy and then using the ```encodeABI()``` and ```estimateGas();``` methods we prepare to update the contract on the blockchain. We then do that by signing the transaction through the ```signTransaction()```method which authorizes that we do indeed want to make this transaction. Finally the transaction is sent through the ``` sendSignedTransaction()```method which pushes our local contract instance to the blockchain and updates the real contract. The blockchain network then verifies this transaction and we are sent a receipt if it all goes through.
-
-### Blockchain API ###
-Finally we need to set up a way for the frontend to use the ```callWithFailOver``` function, which we do through an API in our [`index.js`](https://github.com/lpep64/Blockchain-Ticketing/blob/main/index.js) file. Right now the backend only supports 2 API calls to the blockchain, ``` /api/generate-ticket``` and ``` /api/transfer-ticket```. These API’s are very simple, they assume the API will be called with JSON data containing arguments for the method they are referring to. So, ``` /api/generate-ticket``` expects a netID, a eventID, and a seatInfo field in the request. They then unpack those fields and call the ``` callWithFailOver``` function to complete the request. 
-
-In the front end these requests are made with simple axios post requests. An example can be found in [`vue-app/src/components/ GenerateTicket.vue`]( https://github.com/lpep64/Blockchain-Ticketing/blob/main/vue-app/src/components/GenerateTicket.vue).
-```javascript
-const response = await axios.post('/api/generate-ticket', {
-        netID: netid.value,
-        eventID: eventid.value,
-        seatInfo: seatid.value
-    });
-```
-As you can see calling the API is as simple as sending a post request with some JSON data obtained from environmental variables.
