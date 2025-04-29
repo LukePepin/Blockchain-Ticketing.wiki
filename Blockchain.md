@@ -3,9 +3,9 @@
 There are many options for what kind of blockchain network we could’ve implemented for this project. Ultimately, we decided to go with Ethereum for a couple of factors, mainly how well established and documented the infostructure for these networks are.Another huge benefit for using Ethereum was its compatibility and support with smart contracts. Other network types do support smart contracts, and some are faster and more efficient, but Ethereum is by far the most developer friendly and the best supported option. Smart contracts are crucial to the structure of our blockchain data storage, so choosing a network type that supports these so well was very important to us. 
 
 
-# Public or Private Network # 
+# Ethereum Network Implementation # 
 
-One of the biggest decisions we had to make was whether we were going to go with a public or private network. Initially we were planning on deploying our smart contract to the public Ethereum network as Google’s blockchain node engine fully supports public Ethereum nodes. This would mean we could create our own nodes to have extremely easy access to the Ethereum network making deploying and managing our contract very easy. On paper this seemed like a no brainier as it would allow Google cloud to do most of the heavy lifting for us since none of us have really worked with blockchain technology for us. However, this ease of use would come with a rather large cost coming in the form of gas fees. 
+One of the biggest decisions we had to make was whether we were going to go with a public or private network. Initially we were planning on deploying our smart contract to the public Ethereum network as Google’s blockchain node engine fully supports public Ethereum nodes. This would mean we could create our own nodes to have extremely easy access to the Ethereum network making deploying and managing our contract very easy. On paper this seemed like the best decision as it would allow Google cloud to do most of the heavy lifting for us since none of us have really worked with blockchain technology for us. However, this ease of use would come with a rather large cost coming in the form of gas fees. 
 
 Gas fees are small fees that need to be paid with any sort of interaction with the public Ethereum network. Initially we estimated these gas fees to be relatively low to the point where we’d be paying less than a dollar for each transaction, however as we moved through development on the project two major things happened that increased our gas prices.
 
@@ -13,56 +13,38 @@ First, Ethereum saw a price increase. Throughout the last few months Ethereum ha
 
 Second, we decided we needed to store more information in the smart contract on the blockchain. Gas prices are directly tied to how much data is transferred for each method call on the smart contract. Initially we were just planning on storing a userID and a ticketID as a key-value pair within the smart contract, however as the project progressed, we realized we were going to need to store some more information on the blockchain.
 
-This may all seem like private networks are a great solution to this problem. However, there is a big problem with private networks, ease of use. This issue comes from the fact that none of our members have experience with this kind of technology. We didn’t know how complicated setting up a private Ethereum network was when we started to attempt it, but after running into roadblock after roadblock we made the decision that this part of the project would not be done in time for our MVP demonstration. We hope to get this feature up and running by the time the final version comes out but as of right now this portion of the project is being put on hold while we address getting the rest of it working.
+These high gas costs meant that using the public Ethereum network was not feasible for our project. With the high gas costs using a single function in the smart contract (like claiming a ticket) could cost upwards of $10. These costs simply would've been too high to warrant this solution
 
-So, we can’t use a private network, and we can’t use a public one either, what are our other options? The most straightforward answer to that question is using the Sepolia test network for Ethereum. This sub-network mimics the Ethereum public network almost exactly however the key difference is that Ethereum on this network has on monetary value so gas prices are much cheaper to the point where it’s very manageable for us to deploy our contract and call some basic methods on it for testing and demonstration purposes.
+This left us with a few other options for the blockchain portion of our application
+* Using a Ethereum test network like Sepolia
+* Creating our own Ethereum network
+* Simulating an Ethereum network
 
-# Steps for Creating the Network #
+Initially we decided to try and use the Sepolia network as it seemed like the most straightforward as we could still use the Google Cloud Blockchain Node Engine to interact with this network. For some background the Sepolia network functions exactly the same as the normal public Ethereum network. The only difference is that the ether on this network (currency that directly transfers to gas) is worth basically nothing as it has been deemed a test network. The problem that arose is that the ether was still not cheap enough to warrant using this solution. The cost per smart contract function call dropped to around 0.50$ which is much better than using the public network but considering we wanted to simulate several ticket drops with hundreds of tickets these costs would still be too high.
 
-For us to use the Sepolia network in our project we need to accomplish 3 things
-1. Deploy a node using google cloud
-2. Deploy a smart contract to the network
-3. Create an interface to call methods defined by that contract.
+In a production environment, the ideal setup would involve deploying a real private Ethereum network to support our application as we would have full control over it and make it as secure as we need it to be. However, for a senior design project with a limited budget, this was not possible. A proper private network requires several machines, either physical or virtual with significant computational resources and management overhead.
 
+This left us with one last solution, simulating a blockchain network, so we deployed a simulated Ethereum network using a tool called Ganache within a Google Cloud VM. Ganache provides a development blockchain (devNet) that mimics the behavior of a real Ethereum network. This setup allows us to build and test our blockchain-based application using the same interfaces and workflows as we would with a real private network.
 
-## Deploying a Node ##
+Importantly, this design makes it easy to swap out the devNet for a real Ethereum network in the future—our backend simply needs to point to a different IP address or RPC endpoint.
 
-Google Cloud offers two ways to deploy nodes, the first of which is a manual way that allows users to easily create nodes on the Google Cloud website. The second is to do it through an API request. We opted for using an API request, this is because when doing it on their website the future clients needs to know a lot of information about blockchain to fill in the required fields for the node parameters. The way we have it set up now all a future clients would need to do is run a script and the node would be created automatically.
+## Setting up the Ganache network ##
 
-The script in question can be found in [`backend/blockchain/nodeSetup.js`](https://github.com/lpep64/Blockchain-Ticketing/blob/main/backend/blockchain/nodeSetup.js). It begins by setting up some imports which I won’t go into detail explaining, but immediately after you will see the line:
+The Ganache network is hosted in a Google Cloud VM. Exact instructions for deploying the network can be found [here](https://github.com/lpep64/Blockchain-Ticketing/wiki/Ganache-network-instructions). The setup process is very straightforward and didn't require a lot of technical decision making.
 
-```javascript
-const accessToken = execSync('gcloud auth print-access-token').toString().trim();
+There is one portion of the setup process that is worth breaking down, this command:
+```bash
+nohup ganache -d -p 8545 -h 0.0.0.0  --account="$ACCOUNT_KEY,10000000000000000000000000" > ganache.log 2>&1 &
 ```
+This command is what starts the ganache network inside the VM. The ```nohup``` and ```&``` allow this command to run in the background after the SSH session this command was run in closes.
 
-This line is incredibly important and will be used in future code in this section. What it does is executes a child process asking for a Google Cloud access token. This access token is what allows us to make requests to the API locally and it gives the added benefit of a lot of extra security. Since this uses the ```gcloud``` command, whoever runs this code will have their google cloud account validated to make sure they have permission on our project. That means if someone were to run this code from outside our project network they would be denied access to the API and wouldn’t be able to create unwanted nodes either maliciously or accidentally. 
+The ```-p 8545``` flag designates Ganache to listen on port 8545 which is the standard port for all Ethereum related traffic.
 
-The next important piece of this script is asking the runner how many nodes they would like to create. Since these are still private nodes they only handle transaction requests coming from our project, meaning the only real reason to increase the node count is if there is reason to believe there will be a high amount of ticket transactions coming through. For our MVP only one node is necessary since very few transactions will be made during testing.
+```-h 0.0.0.0``` means that Ganahce will accept requests coming from any IP address. This may seem like a security vulnerability but the VM Ganache is running in already has measures set up to only allow approved IP addresses to connect to it, meaning that security is handled elsewhere. 
 
-We then create the API request itself, structured as follows:
+```--account="$ACCOUNT_KEY,10000000000000000000000000"``` is the most important piece of this command. It designates the Ganache network to be initialized with one account with en extremely high ether balance. This is the account that we will interact with the smart contract through, and giving that account such a high ether balance means that gas prices will not be a concern. When this code is actually ran ```$ACCOUNT_KEY``` is replaced with a real account key that needs to be kept private for security reasons.
 
-```javascript
-const request_data = {
-      blockchainType: "ETHEREUM",
-      privateServiceConnectEnabled: false,
-      ethereumDetails: {
-        consensusClient: "LIGHTHOUSE",
-        executionClient: "GETH",
-        apiEnableAdmin: false,
-        apiEnableDebug: false,
-        network: "TESTNET_SEPOLIA”
-        nodeType: "full"
-      },
-      labels: {
-        environment: "development"
-      },
-    }
-
-```
-
-As you can see this specifies the type of blockchain as Ethereum, which as described above was the best option for our project. Next we set ```“privateServiceConnectEnabled”``` to false, which allows the node to have public endpoints. These endpoints still require secure API keys to access so the node still isn’t necessarily a public node. It also describes lighthouse and geth (go-ethereum) for consensus and execution clients. The decision to go with these over other options was relatively straightforward as not only are they recommended by Google, but they are also the most widely used and well documented options. The last important aspect is the network field which we designate to Sepolia for the reasons described above.
-
-After this API request is formulated, it is sent to the URL with the access token we obtained as a header and the node is created. It’s worth noting that the node takes about 30 minutes to actually be created which really isn’t too bad but where the problem lies is the time it takes to sync with the network. The node can take 10-12 hours to fully sync with the rest of the Sepolia network and there really isn’t anything we can do to speed that process up. During this syncing time most requests to interact with the network either wont behave as intended or will be outright denied. That’s why it’s important for this script to be thought of separately from the rest of the projects codebase as it needs ran well ahead of time for the project to function at all.
+After this command is ran and the rest of the [Ganache network setup instructions](https://github.com/lpep64/Blockchain-Ticketing/wiki/Ganache-network-instructions) have been followed, the simulated network is up and running and ready to be interacted with.
 
 ## Deploying the smart contract ##
 
